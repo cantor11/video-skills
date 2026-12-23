@@ -58,9 +58,9 @@ video-skills/
 │   └── audit.py                       # Validador de integridad, rutas en skills.MD y cero duplicados
 └── skills/                            # (En .gitignore) Arbol generado automaticamente por setup.py
     ├── 01-video-engines-and-orchestration/      # OpenMontage, HyperFrames, Remotion Official, Stitch-Remotion, Toolkit, MotionClone, Awesome Index
-    ├── 02-motion-graphics-and-editorial/        # Editorial Vox Suite, iArt (18 packs + verify), Barty, MotionMaxxing, OneTake, Lemo-Opuscar
+    ├── 02-motion-graphics-and-editorial/        # Editorial Vox Suite, iArt (18 packs + verify), Barty, MotionMaxxing, OneTake, Lemo-Opuscar, gbro Collage B-roll
     ├── 03-video-editing-and-shorts/             # FFmpeg (kajisho5 + core), Ghost Editor, Auto-Editor, Claude Shorts, Rea-Video, Video QA, Color Grading
-    ├── 04-3d-web-animation-and-capture/         # GSAP, Three.js (determinism + CloudAI-X), Blender 3D, Manim CE, Playwright CLI, Pillow, Recordly
+    ├── 04-3d-web-animation-and-capture/         # GSAP, Three.js (determinism + CloudAI-X), Blender 3D, Manim CE, Playwright CLI, Pillow, Recordly, Claude Animation Base (p5.brush)
     ├── 05-audio-sfx-transcription-and-media/    # yt-dlp, Faster-Whisper, Qwen3-TTS, OmniVoice, Earshot, Real-SFX, Sound Design, Openverse SFX & Images
     ├── 06-discovery-and-meta-skills/            # Find-Skills (skills.sh), NVIDIA SkillSpector (auditoria de seguridad pre-instalacion)
     ├── 07-quality-tokens-memory-and-anti-slop/  # Superpowers, Stop-Slop, Impeccable, Animation Craft, Awesome Design MD, Modern Web, Headroom, Caveman, Context-Mode, Claude-Mem, Watermarks-Remover

@@ -36,14 +36,14 @@ Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `
 | **Produccion end-to-end multi-etapa (documental, explainer, montaje)** | `01.../openmontage` | `08.../short-form-video-script`, `05.../openverse-sfx`, `05.../earshot` |
 | **Motion graphics en HTML/CSS/GSAP o plano secuencia continuo (99 estilos)** | `01.../hyperframes` + `02.../onetake` + `02.../lemo-opuscar` | `02.../motionmaxxing`, `04.../gsap-skills`, `07.../impeccable` |
 | **Video programatico en React/TS (Remotion, Stitch UI, datos, captions)** | `01.../remotion-official` + `01.../stitch-remotion` + `01.../remotion-video-toolkit` | `05.../real-sfx`, `07.../animation-craft` |
-| **Editorial Motion Graphics / Estilo Vox / Paper Collage / Documental** | `02.../editorial-motion-graphics` | `02.../iart-motion-skills`, `05.../openverse-core-reference`, `02.../motionmaxxing` |
+| **Editorial Motion Graphics / Estilo Vox / Paper Collage / Documental** | `02.../editorial-motion-graphics` + `02.../gbro-collage-broll` | `02.../iart-motion-skills`, `05.../openverse-core-reference`, `02.../motionmaxxing` |
 | **Motion graphics especializados (Ads, Charts, Maps, Lower Thirds, TikTok, WebGL)** | `02.../iart-motion-skills` + `02.../barty-motion-graphics` | `04.../manim-skills`, `07.../animation-craft` |
 | **Talking-head crudo -> Reel editado / Corte automatico de silencios + Export NLE** | `03.../ghost-editor` + `03.../auto-editor` | `05.../faster-whisper`, `03.../ffmpeg-skill-kajisho5`, `03.../color-grading-finishing` |
 | **Video largo / Podcast -> Shorts verticales** | `03.../claude-shorts` | `05.../yt-dlp`, `05.../faster-whisper`, `01.../remotion-official` |
 | **Edicion directa con FFmpeg y Color Grading / Finishing** | `03.../ffmpeg-skill-kajisho5` + `03.../ffmpeg-core-reference` + `03.../color-grading-finishing` | `05.../real-sfx` |
 | **Ingenieria inversa de cualquier video de referencia (`VIDEO.md` + remake)** | `03.../rea-video` | `01.../hyperframes`, `05.../yt-dlp`, `05.../faster-whisper` |
 | **QA multimodal post-render (ver, escuchar y criticar MP4 final)** | `03.../video-qa-and-review` | `05.../earshot`, `07.../impeccable` |
-| **Escenas 3D (Three.js, Blender) y animacion matematica (Manim)** | `04.../threejs-core-reference` + `04.../threejs-skills-cloudai` + `04.../blender-skills` + `04.../manim-skills` | `02.../iart-motion-skills`, `04.../playwright-cli` |
+| **Escenas 3D (Three.js, Blender), animacion matematica (Manim) y cartoon pintado 2D (p5.brush)** | `04.../threejs-core-reference` + `04.../threejs-skills-cloudai` + `04.../blender-skills` + `04.../manim-skills` + `04.../claude-animation-base` | `02.../iart-motion-skills`, `04.../playwright-cli` |
 | **Clonar movimiento de camara/objeto por difusion local GPU** | `01.../motionclone` | `03.../ffmpeg-core-reference` |
 | **Capturar demos de software, web apps o generar overlays RGBA en Python** | `04.../recordly` + `04.../playwright-cli` + `04.../pillow-imaging` | `07.../impeccable`, `08.../youtube-thumbnail` |
 | **Voz actuada local GPU, clonacion vocal, SFX, Foley y mezcla al frame** | `05.../qwen3-tts` + `05.../omnivoice` + `05.../real-sfx` + `05.../earshot` + `05.../sound-design-foley` | `05.../openverse-sfx`, `05.../faster-whisper` |
@@ -77,6 +77,7 @@ Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `
 | **MotionMaxxing** | `motion-anti-slop-polish` | `Tejashmakwana/motionmaxxing` | `skills/02-motion-graphics-and-editorial/motionmaxxing/SKILL.md` | Direccion de arte y pulido para transformar motion graphics con aspecto AI slop en piezas de estudio. |
 | **OneTake** | `continuous-camera-motion` | `feitangyuan/onetake` | `skills/02-motion-graphics-and-editorial/onetake/SKILL.md` | Peliculas de motion graphics en plano secuencia continuo sin cortes bruscos tipo diapositiva. |
 | **Lemo-Opuscar (99 Film Styles)** | `coded-film-styles-catalog` | `lemomo-ai/lemo-opuscar` | `skills/02-motion-graphics-and-editorial/lemo-opuscar/*/SKILL.md` | Seleccion de 99 estilos cinematograficos ejecutables en codigo (paletas, tipografia, camara, ritmo). |
+| **gbro Collage B-roll** | `halftone-collage-broll-assembly` | `pyang5166/gbro-collage-broll` | `skills/02-motion-graphics-and-editorial/gbro-collage-broll/SKILL.md` | B-roll vertical editorial en papel collage halftone ensamblado desde vacio con aprobacion en 3 compuertas (metafora -> imagen fija/still -> Gemini Omni Flash + QA). Veredicto seguridad: `CAUTION` acotado (requiere `GEMINI_API_KEY` y confirmacion explicita antes de generar). |
 
 ---
 
@@ -107,6 +108,7 @@ Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `
 | **Playwright CLI** | `browser-capture-automation` | `microsoft/playwright-cli` | `skills/04-3d-web-animation-and-capture/playwright-cli/playwright-cli/SKILL.md` | Captura determinista headless de web apps, frames HTML/WebGL y verificacion visual. |
 | **Pillow Video Imaging** | `python-2d-overlay-imaging` | Studio reference (`python-pillow/Pillow`) | `skills/04-3d-web-animation-and-capture/pillow-imaging/SKILL.md` | Lower thirds RGBA, miniaturas, compositing alfa, super-sampling LANCZOS y pipe `rawvideo` a FFmpeg. |
 | **Recordly** | `screen-demo-recording` | `webadderallorg/Recordly` | `skills/04-3d-web-animation-and-capture/recordly/SKILL.md` | Grabacion de pantalla y demos de producto con zooms automaticos y suavizado de cursor. |
+| **Claude Animation Base** | `hand-painted-p5-cartoon-animation` | `JohnHeibel/ClaudeAnimationBase` | `skills/04-3d-web-animation-and-capture/claude-animation-base/SKILL.md` | Kit de animacion 2D pintada a mano en `p5.js` + `p5.brush`: tinta vibrante (`BOIL`), acuarela, 5 vistas clave, 31 emociones actuadas y render MP4 headless en Chrome. |
 
 ---
 

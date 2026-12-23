@@ -204,6 +204,18 @@
       "repo": "lemomo-ai/lemo-opuscar",
       "mode": "skills-filter"
     },
+    {
+      "id": "gbro-collage-broll",
+      "name": "gbro Collage B-roll (Halftone Paper-Collage)",
+      "category": "02-motion-graphics-and-editorial",
+      "target": "02-motion-graphics-and-editorial/gbro-collage-broll",
+      "capability_id": "halftone-collage-broll-assembly",
+      "distinct_role": "Three-gate editorial halftone paper-collage assemble-from-empty B-roll generator (metaphor -> still -> Gemini Omni Flash first/last-frame video + QA). Security: CAUTION (bounded paid GEMINI_API_KEY call gated by explicit user approval).",
+      "source_type": "git",
+      "repo": "pyang5166/gbro-collage-broll",
+      "mode": "sparse",
+      "include": ["SKILL.md", "README.md", "LICENSE", "agents", "scripts"]
+    },
 
     {
       "id": "ffmpeg-skill-kajisho5",
@@ -395,6 +407,19 @@
       "repo": "webadderallorg/Recordly",
       "mode": "sparse",
       "include": ["docs", "README.md", "LICENSE.md", "EXTENSIONS.md"],
+      "custom_overlay": true
+    },
+    {
+      "id": "claude-animation-base",
+      "name": "Claude Animation Base (p5.js + p5.brush)",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/claude-animation-base",
+      "capability_id": "hand-painted-p5-cartoon-animation",
+      "distinct_role": "Hand-painted 2D cartoon character animation kit in p5.js + p5.brush with boiling ink linework, watercolor fills, 5 drawn key views, 31 acted emotions, and headless Chrome MP4 rendering.",
+      "source_type": "git",
+      "repo": "JohnHeibel/ClaudeAnimationBase",
+      "mode": "sparse",
+      "include": ["ANIMATION_GUIDE.md", "README.md", "LICENSE", "package.json", "package-lock.json", "render.mjs", "gpu_probe.mjs", "studio.html", "src", "docs"],
       "custom_overlay": true
     },
 
