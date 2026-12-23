@@ -422,6 +422,42 @@
       "include": ["ANIMATION_GUIDE.md", "README.md", "LICENSE", "package.json", "package-lock.json", "render.mjs", "gpu_probe.mjs", "studio.html", "src", "docs"],
       "custom_overlay": true
     },
+    {
+      "id": "roblox-video-style",
+      "name": "Muse Stylized Short-Form Video Pack (Roblox 3D, Stickman, Diorama, Hidup)",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/roblox-video-style",
+      "capability_id": "roblox-blocky-3d-video",
+      "distinct_role": "End-to-end Roblox-inspired blocky 3D vertical video direction (dense plastic sets, facial expression swaps, trigger-word acting, Kamus Kamera Emosi, hidup alive-world rules) plus stickman, flat storybook, and diorama workflows.",
+      "source_type": "git",
+      "repo": "bungrahman/muse-video-skills",
+      "mode": "skills-filter",
+      "skill_names": ["roblox_video", "stickman_video", "storybook_2d_flat_video", "diorama_video", "hidup_video"]
+    },
+    {
+      "id": "threejs-awesome-graphics",
+      "name": "Three.js Awesome Graphics & Procedural Animation",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/threejs-awesome-graphics",
+      "capability_id": "threejs-advanced-graphics-lighting",
+      "distinct_role": "High-craft Three.js procedural animation, camera direction, GI/lighting, shadow systems, exposure/color grading, procedural architecture, VFX, and visual validation.",
+      "source_type": "git",
+      "repo": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "mode": "skills-filter",
+      "skill_names": ["threejs-procedural-animation", "threejs-camera-direction", "threejs-lighting-and-gi", "threejs-shadow-systems", "threejs-exposure-color-grading", "threejs-procedural-architecture", "threejs-procedural-vfx", "threejs-visual-validation"]
+    },
+    {
+      "id": "blender-short-film-pipeline",
+      "name": "Blender Procedural Short-Film QA Pipeline",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/blender-short-film-pipeline",
+      "capability_id": "blender-short-film-qa-pipeline",
+      "distinct_role": "Short 3D film direction in Blender via Python with golden poses, 12 principles body acting, hands/contacts audit, staging, and independent quality review.",
+      "source_type": "git",
+      "repo": "remi-kailli/blender-procedural-animation-skill",
+      "mode": "skills-filter",
+      "skill_names": ["procedural-blender-animation", "three-d-body-animation", "three-d-hands-contacts", "three-d-quality-review", "three-d-mise-en-scene"]
+    },
 
     {
       "id": "yt-dlp",
@@ -793,6 +829,30 @@
       "repo": "charlie947/social-media-skills",
       "mode": "skills-filter",
       "skill_names": ["youtube-thumbnail"]
+    },
+    {
+      "id": "screenwriting-comedy-drama",
+      "name": "Screenwriting, Sitcom Comedy & Dramaturgy Suite",
+      "category": "08-scriptwriting-hooks-and-storytelling",
+      "target": "08-scriptwriting-hooks-and-storytelling/screenwriting-comedy-drama",
+      "capability_id": "sitcom-comedy-and-dramaturgy",
+      "distinct_role": "Premise-driven sitcom comedy mechanics (setup/punchline, toppers, callbacks, running gags, comedic nuances), dialogue craft, character conflict, scene turns, and genre anatomy.",
+      "source_type": "git",
+      "repo": "jtydhr88/screenwriting-skills",
+      "mode": "skills-filter",
+      "skill_names": ["sw-sitcom-comedy", "sw-character-conflict", "sw-dialogue", "sw-scene-craft", "sw-genre-anatomy"]
+    },
+    {
+      "id": "procedural-short-film-directing",
+      "name": "Procedural Short-Film Directing & Transitions (MengTo)",
+      "category": "08-scriptwriting-hooks-and-storytelling",
+      "target": "08-scriptwriting-hooks-and-storytelling/procedural-short-film-directing",
+      "capability_id": "procedural-short-film-editing",
+      "distinct_role": "Directing code-rendered 3D short films around character intent, visual motifs, shot order vs local action clocks, shot transitions, first-person camera blocking, and modular character rigging.",
+      "source_type": "git",
+      "repo": "MengTo/Skills",
+      "mode": "skills-filter",
+      "skill_names": ["direct-procedural-short-films", "design-motion-for-shot-transitions", "block-first-person-camera-motion", "rig-modular-characters"]
     }
   ]
 }

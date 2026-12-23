@@ -30,7 +30,8 @@ Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `
 
 | Objetivo | Skill Principal | Skills de Apoyo |
 |---|---|---|
-| **Idea cruda -> Especificacion tecnica de direccion (3D, shaders, poses, camara, luz, voz)** | `08.../technical-director-prompt` + `08.../video-shotcraft` + `08.../cinematography` | `08.../short-drama-storyboard`, `07.../stop-slop` |
+| **Idea cruda -> Guion de comedia/sitcom viral (setup, escalada, callback, remate)** | `08.../screenwriting-comedy-drama` + `08.../short-form-video-script` + `08.../viral-hooks-100` | `08.../short-drama-storyboard`, `07.../stop-slop` |
+| **Idea cruda -> Especificacion tecnica de direccion (3D, shaders, poses, camara, luz, voz)** | `08.../technical-director-prompt` + `08.../procedural-short-film-directing` + `08.../video-shotcraft` + `08.../cinematography` | `08.../short-drama-storyboard`, `07.../stop-slop` |
 | **Idea cruda -> Guion vertical viral (Reels, TikTok, Shorts)** | `08.../short-form-video-script` + `08.../viral-hooks-100` | `08.../ad-and-ugc-scripts`, `07.../stop-slop` |
 | **Guion largo YouTube o tutorial tecnico + Thumbnail alto CTR** | `08.../youtube-scriptwriting` + `08.../technical-video-script` + `08.../youtube-thumbnail` | `08.../viral-hooks-100`, `07.../stop-slop` |
 | **Produccion end-to-end multi-etapa (documental, explainer, montaje)** | `01.../openmontage` | `08.../short-form-video-script`, `05.../openverse-sfx`, `05.../earshot` |
@@ -43,7 +44,8 @@ Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `
 | **Edicion directa con FFmpeg y Color Grading / Finishing** | `03.../ffmpeg-skill-kajisho5` + `03.../ffmpeg-core-reference` + `03.../color-grading-finishing` | `05.../real-sfx` |
 | **Ingenieria inversa de cualquier video de referencia (`VIDEO.md` + remake)** | `03.../rea-video` | `01.../hyperframes`, `05.../yt-dlp`, `05.../faster-whisper` |
 | **QA multimodal post-render (ver, escuchar y criticar MP4 final)** | `03.../video-qa-and-review` | `05.../earshot`, `07.../impeccable` |
-| **Escenas 3D (Three.js, Blender), animacion matematica (Manim) y cartoon pintado 2D (p5.brush)** | `04.../threejs-core-reference` + `04.../threejs-skills-cloudai` + `04.../blender-skills` + `04.../manim-skills` + `04.../claude-animation-base` | `02.../iart-motion-skills`, `04.../playwright-cli` |
+| **Cortometraje 3D estilo Roblox, stickman, diorama o cartoon 2D pintado (p5.brush)** | `04.../roblox-video-style` + `04.../claude-animation-base` + `04.../threejs-awesome-graphics` | `08.../screenwriting-comedy-drama`, `08.../procedural-short-film-directing`, `05.../qwen3-tts` |
+| **Escenas 3D (Three.js, Blender QA pipeline) y animacion matematica (Manim)** | `04.../threejs-core-reference` + `04.../threejs-skills-cloudai` + `04.../threejs-awesome-graphics` + `04.../blender-skills` + `04.../blender-short-film-pipeline` + `04.../manim-skills` | `02.../iart-motion-skills`, `04.../playwright-cli` |
 | **Clonar movimiento de camara/objeto por difusion local GPU** | `01.../motionclone` | `03.../ffmpeg-core-reference` |
 | **Capturar demos de software, web apps o generar overlays RGBA en Python** | `04.../recordly` + `04.../playwright-cli` + `04.../pillow-imaging` | `07.../impeccable`, `08.../youtube-thumbnail` |
 | **Voz actuada local GPU, clonacion vocal, SFX, Foley y mezcla al frame** | `05.../qwen3-tts` + `05.../omnivoice` + `05.../real-sfx` + `05.../earshot` + `05.../sound-design-foley` | `05.../openverse-sfx`, `05.../faster-whisper` |
@@ -109,6 +111,9 @@ Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `
 | **Pillow Video Imaging** | `python-2d-overlay-imaging` | Studio reference (`python-pillow/Pillow`) | `skills/04-3d-web-animation-and-capture/pillow-imaging/SKILL.md` | Lower thirds RGBA, miniaturas, compositing alfa, super-sampling LANCZOS y pipe `rawvideo` a FFmpeg. |
 | **Recordly** | `screen-demo-recording` | `webadderallorg/Recordly` | `skills/04-3d-web-animation-and-capture/recordly/SKILL.md` | Grabacion de pantalla y demos de producto con zooms automaticos y suavizado de cursor. |
 | **Claude Animation Base** | `hand-painted-p5-cartoon-animation` | `JohnHeibel/ClaudeAnimationBase` | `skills/04-3d-web-animation-and-capture/claude-animation-base/SKILL.md` | Kit de animacion 2D pintada a mano en `p5.js` + `p5.brush`: tinta vibrante (`BOIL`), acuarela, 5 vistas clave, 31 emociones actuadas y render MP4 headless en Chrome. |
+| **Muse Stylized Video Pack** | `roblox-blocky-3d-video` | `bungrahman/muse-video-skills` | `skills/04-3d-web-animation-and-capture/roblox-video-style/*/SKILL.md` | Direccion vertical estilo Roblox 3D (sets plasticos densos de 3 capas, cambio facial por beat, movimientos disparados por palabra, diccionario de camara emocional y regla `hidup`), ademas de stickman, diorama y storybook 2D. |
+| **Three.js Awesome Graphics** | `threejs-advanced-graphics-lighting` | `scottstts/Threejs-Awesome-Graphics-Agent-Skills` | `skills/04-3d-web-animation-and-capture/threejs-awesome-graphics/*/SKILL.md` | Animacion procedural avanzada en Three.js, direccion de camara, GI/iluminacion, sombras, exposicion/color grading, arquitectura procedural, VFX y validacion visual. |
+| **Blender Short-Film QA Pipeline** | `blender-short-film-qa-pipeline` | `remi-kailli/blender-procedural-animation-skill` | `skills/04-3d-web-animation-and-capture/blender-short-film-pipeline/*/SKILL.md` | Direccion de cortometrajes 3D en Blender con Python: poses doradas, 12 principios de actuacion corporal, auditoria de manos/contactos y revision de calidad independiente. |
 
 ---
 
@@ -169,6 +174,8 @@ Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `
 | **Video Shotcraft** | `shot-composition-grammar` | `vincentwei1021/video-shotcraft` | `skills/08-scriptwriting-hooks-and-storytelling/video-shotcraft/SKILL.md` | Gramatica de planos, ejes de camara, transiciones y composicion cinematografica para video en codigo o IA. |
 | **Cinematography** | `lighting-lenses-cinematography` | `fal-ai-community/skills` | `skills/08-scriptwriting-hooks-and-storytelling/cinematography/cinematography/SKILL.md` | Direccion de fotografia: distancias focales, esquemas de iluminacion dramatica y movimientos de camara. |
 | **YouTube Thumbnail** | `high-ctr-thumbnail-design` | `charlie947/social-media-skills` | `skills/08-scriptwriting-hooks-and-storytelling/youtube-thumbnail/youtube-thumbnail/SKILL.md` | Composicion y jerarquia visual de portadas/miniaturas de alto CTR legibles en movil. |
+| **Screenwriting & Sitcom Comedy** | `sitcom-comedy-and-dramaturgy` | `jtydhr88/screenwriting-skills` | `skills/08-scriptwriting-hooks-and-storytelling/screenwriting-comedy-drama/*/SKILL.md` | Mecanica de comedia basada en premisa (setup/punchline, toppers, running gags, callbacks, remates), conflicto de personaje, dialogo afilado, giros de escena y anatomia de genero. |
+| **Procedural Short-Film Directing** | `procedural-short-film-editing` | `MengTo/Skills` | `skills/08-scriptwriting-hooks-and-storytelling/procedural-short-film-directing/*/SKILL.md` | Direccion y montaje de cortos 3D por codigo: intencion observable de personaje, motivos visuales, transiciones de plano, camara FPV y rigging modular. |
 
 ---
 
