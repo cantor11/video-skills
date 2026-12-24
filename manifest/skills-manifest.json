@@ -424,15 +424,63 @@
     },
     {
       "id": "roblox-video-style",
-      "name": "Muse Stylized Short-Form Video Pack (Roblox 3D, Stickman, Diorama, Hidup)",
+      "name": "Muse Stylized Short-Form Pack (Stickman, Storybook 2D, Diorama, Hidup)",
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/roblox-video-style",
-      "capability_id": "roblox-blocky-3d-video",
-      "distinct_role": "End-to-end Roblox-inspired blocky 3D vertical video direction (dense plastic sets, facial expression swaps, trigger-word acting, Kamus Kamera Emosi, hidup alive-world rules) plus stickman, flat storybook, and diorama workflows.",
+      "capability_id": "stylized-diorama-and-hidup-worlds",
+      "distinct_role": "Stickman, flat 2D storybook, miniature diorama video direction, and living-world ambient animation rules (hidup_video); Roblox 3D moved to dedicated authentic suites.",
       "source_type": "git",
       "repo": "bungrahman/muse-video-skills",
       "mode": "skills-filter",
-      "skill_names": ["roblox_video", "stickman_video", "storybook_2d_flat_video", "diorama_video", "hidup_video"]
+      "skill_names": ["stickman_video", "storybook_2d_flat_video", "diorama_video", "hidup_video"]
+    },
+    {
+      "id": "roblox-style-video",
+      "name": "Roblox Style Video (Authentic R6/R15 DNA, Decals, Luau, 13 Gates)",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/roblox-style-video",
+      "capability_id": "roblox-r6-r15-authentic-video",
+      "distinct_role": "Authentic Roblox Studio visual DNA: exact 2x2x1 torso and flush 1x2x1 limbs, 1.2x1.2x1.2 SpecialMesh barrel head, 2% micro-bevel SmoothPlastic, 41 classic 2D cylindrical-UV face decals with lip-sync flaps, 55 cast themes, BillboardGui UI, 74 SFX cues, local SDF/Blender renderer, native .luau Studio export, and 13-gate drift check.",
+      "source_type": "git",
+      "repo": "yuzhang-zhong/roblox-style-video",
+      "mode": "sparse",
+      "include": ["skills", "references", "scripts", "templates", "package.json", "README.md", "LICENSE"]
+    },
+    {
+      "id": "roblox-reels-skill",
+      "name": "Roblox Reels Skill (In This Town Three.js + Remotion)",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/roblox-reels-skill",
+      "capability_id": "in-this-town-remotion-reels",
+      "distinct_role": "Vertical 'In this town' Roblox-style & cartoon 3D story reels rendered in Three.js + Remotion: word-anchored event clock, 1-2s cut rhythm, comic stickers, Shorts-safe caption zones, refrain callbacks, and working templates (hat-town, cartoon-3d-short, minecraft-story).",
+      "source_type": "git",
+      "repo": "playlikemen/roblox-reels-skill",
+      "mode": "sparse",
+      "include": ["skills", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]
+    },
+    {
+      "id": "claude-animation-skills",
+      "name": "Claude Animation Skills (16 Viral Stylized Reel Packs)",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/claude-animation-skills",
+      "capability_id": "viral-stylized-reel-packs",
+      "distinct_role": "16 viral no-footage stylized reel templates in Three.js/HTML (roblox soft-bevel plastic + flared cuffs + 6-block shatter, ps2, sims, zach-d-films, minecraft, low-poly, kurzgesagt, vox, stick-figure, etc.) with procedural pose mixing and anticipation/follow-through.",
+      "source_type": "git",
+      "repo": "artemnovitckii/claude-animation-skills",
+      "mode": "sparse",
+      "include": ["skills", "kit", "README.md", "LICENSE"]
+    },
+    {
+      "id": "roblox-ai-skills",
+      "name": "Roblox Studio AI Skills (R6/R15 Animation, Cutscenes, VFX, SFX)",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/roblox-ai-skills",
+      "capability_id": "roblox-studio-cutscenes-vfx",
+      "distinct_role": "Headless Blender Roblox R6/R15 animation JSON specs, cutscene camera timelines, Roblox VFX, 3D prop models, maps, texture generation, and SFX. Security: CAUTION (optional private Roblox upload requires ROBLOX_API_KEY and explicit user consent).",
+      "source_type": "git",
+      "repo": "SyphoDev-yt/roblox-ai-skills",
+      "mode": "skills-filter",
+      "skill_names": ["roblox-animation", "roblox-cutscene", "roblox-3d-model", "roblox-map", "roblox-texture-gen", "roblox-vfx", "roblox-sfx"]
     },
     {
       "id": "threejs-awesome-graphics",
@@ -853,6 +901,18 @@
       "repo": "MengTo/Skills",
       "mode": "skills-filter",
       "skill_names": ["direct-procedural-short-films", "design-motion-for-shot-transitions", "block-first-person-camera-motion", "rig-modular-characters"]
+    },
+    {
+      "id": "retention-audit",
+      "name": "Storytelling Hooks & Retention Audit",
+      "category": "08-scriptwriting-hooks-and-storytelling",
+      "target": "08-scriptwriting-hooks-and-storytelling/retention-audit",
+      "capability_id": "video-retention-dropoff-audit",
+      "distinct_role": "Zone-by-zone video retention graph auditing, click-triangle alignment (title/thumbnail/frame 1), drop-off mapping to script beats, and rewatch spike extraction.",
+      "source_type": "git",
+      "repo": "yaxeen/storytelling-skills",
+      "mode": "skills-filter",
+      "skill_names": ["retention-audit", "storytelling-hooks"]
     }
   ]
 }
