@@ -1,5 +1,8 @@
-# Generated / synced upstream skills (rebuilt idempotently by scripts/setup.py)
-skills/
+# Versioned skills live in /skills. Keep local state out of Git.
+/skills/.sync-state.json
+/skills/.local/
+examples/
+/skills/04-3d-web-animation-and-capture/roblox-ai-skills/*/LOCAL.md
 
 # Local AI runtimes, model caches, and rendered video projects
 .venvs/

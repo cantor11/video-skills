@@ -1,100 +1,62 @@
-# video-skills — Declarative & Idempotent AI Video Creation Skills Suite
+# Video Skills
 
-Setup automatizado, limpio e **idempotente** que organiza y sincroniza una coleccion deduplicada de skills para agentes de IA (Antigravity, Claude Code, Codex, OpenCode, Cursor, Gemini CLI) enfocada en produccion de video profesional con IA y codigo: Remotion, HyperFrames, Three.js, Blender, Manim, FFmpeg, voz actuada local en GPU, SFX/Foley, ingenieria inversa (`VIDEO.md`), QA multimodal, guionizacion de alta retencion y auditoria de seguridad.
+[Elegir una skill](skills.MD) · [Preparar un proyecto](engine.md) · [Mantener el catálogo](AGENTS.md)
 
-**Principio de diseno:** este repositorio NO guarda cientos de repositorios clonados ni binarios pesados en Git. Guarda la especificacion declarativa (`manifest/skills-manifest.json`), las skills propias de estudio (`custom-skills/`), el router maestro (`skills.MD`), la guia de mantenimiento autonomo (`AGENTS.md`) y el motor de sincronizacion idempotente (`scripts/setup.py`).
+**89 paquetes y 279 archivos `SKILL.md` en una sola carpeta [skills/](skills/).** Las guías, referencias y utilidades seleccionadas vienen en el clon. Un paquete puede reunir varias guías, por ejemplo, las de iluminación, materiales y cámaras de Three.js.
 
----
+## Primer uso
 
-## Inicio Rapido (1 Comando, Idempotente)
-
-Requisitos previos: `git` y `python 3.10+` (sin dependencias pip externas).
-
-```powershell
-# Windows (PowerShell)
+```sh
 git clone https://github.com/cantor11/video-skills.git
 cd video-skills
-.\scripts\setup.ps1
+python scripts/setup.py --check
 python scripts/audit.py
 ```
 
-```bash
-# macOS / Linux
-git clone https://github.com/cantor11/video-skills.git
-cd video-skills
-./scripts/setup.sh
-python3 scripts/audit.py
+Puedes abrir los Markdown directamente. La validación requiere Python 3.10 o posterior, sin dependencias de terceros. En macOS y Linux puedes usar `python3`. Los lanzadores equivalentes son `.\scripts\setup.ps1` y `./scripts/setup.sh`. El instalador verifica la copia local sin descargar, podar ni regenerar paquetes. Las herramientas de producción se instalan por separado según el proyecto.
+
+Si vienes del instalador anterior, clona en una carpeta nueva. Conserva cualquier biblioteca local generada hasta comparar tus cambios. Una copia antigua puede contener archivos sin seguimiento que coincidan con las nuevas rutas.
+
+## Catálogo
+
+<!-- catalog:start -->
+| Categoría | Paquetes | SKILL.md |
+|---|---:|---:|
+| [01 · Motores y orquestación](skills/01-video-engines-and-orchestration/) | 8 | 16 |
+| [02 · Gráficos en movimiento y edición editorial](skills/02-motion-graphics-and-editorial/) | 8 | 84 |
+| [03 · Montaje, subtítulos, color y entrega](skills/03-video-editing-and-shorts/) | 11 | 14 |
+| [04 · Animación, 3D y captura](skills/04-3d-web-animation-and-capture/) | 19 | 89 |
+| [05 · Audio, voz y recursos](skills/05-audio-sfx-transcription-and-media/) | 13 | 13 |
+| [06 · Descubrimiento y seguridad](skills/06-discovery-and-meta-skills/) | 2 | 2 |
+| [07 · Calidad, continuidad y contexto](skills/07-quality-tokens-memory-and-anti-slop/) | 13 | 36 |
+| [08 · Guion y dirección](skills/08-scriptwriting-hooks-and-storytelling/) | 15 | 25 |
+<!-- catalog:end -->
+
+El [manifiesto](manifest/skills-manifest.json) identifica cada paquete, su capacidad y el número de guías. `sources` registra el repositorio y la revisión de referencia. Una entrada con `reference_only` contiene una guía propia sobre el proyecto enlazado. Las selecciones de terceros conservan sus avisos y licencias en el paquete. Las condiciones pueden variar por proyecto y recurso.
+
+## Encontrar o añadir una guía
+
+Usa `python scripts/catalog.py --find remotion` para buscar por nombre, ruta o capacidad. El resultado distingue las guías de Git de las que empiezan por `skills/.local/`. El [catálogo](skills.MD) enlaza cada módulo por su nombre. Las pautas visuales complementarias están en [estilos](styles/ps1-low-poly-horror.md).
+
+Para compartir una guía, registra su paquete en el manifiesto, añádela en su categoría y ejecuta `python scripts/catalog.py --write`. El comando actualiza los recuentos publicados y los enlaces sin alterar las guías. Ejecuta `python scripts/audit.py --tracked` después de preparar los cambios en Git.
+
+Las guías privadas se guardan en `skills/.local/<categoría>/<paquete>/`. El mismo comando genera `skills/.local/INDEX.md` exclusivamente en ese equipo. Las exportaciones, el catálogo público y Git excluyen ese contenido. Los nombres de guía deben ser únicos entre los dos ámbitos.
+
+## Ejemplos de uso
+
+- **Montar un reel**. Abre [Ghost Editor](skills/03-video-editing-and-shorts/ghost-editor/SKILL.md), genera los tiempos con [Faster-Whisper](skills/05-audio-sfx-transcription-and-media/faster-whisper/SKILL.md) y valida los [subtítulos](skills/03-video-editing-and-shorts/captions-media-accessibility/SKILL.md).
+- **Preparar una serie**. Usa [continuidad](skills/07-quality-tokens-memory-and-anti-slop/asset-continuity-management/SKILL.md) para mantener personajes, escenarios y materiales entre episodios.
+- **Trabajar con otro idioma**. Usa [doblaje](skills/05-audio-sfx-transcription-and-media/localization-dubbing-production/SKILL.md) y verifica el [paquete de entrega](skills/03-video-editing-and-shorts/media-qc-delivery/SKILL.md) por idioma.
+
+## Comandos de mantenimiento
+
+```sh
+python scripts/setup.py
+python scripts/setup.py --only remotion-official --sources
+python scripts/setup.py --category 05 --check
+python scripts/setup.py --only captions-media-accessibility --target-dir ../seleccion
+python scripts/setup.py --only captions-media-accessibility --target-dir ../seleccion --check
+python scripts/audit.py --manifest-only
 ```
 
-Ejecutar `setup` una vez, dos veces o en una maquina limpia converge exactamente al mismo arbol `skills/` (clonado superficial/sparse en paralelo, sin carpetas `.git` anidadas, sin fixtures maliciosos de pruebas, sin videos de demo pesados y con poda automatica de directorios obsoletos).
-
-### Opciones del CLI (`scripts/setup.py`)
-
-```bash
-python scripts/setup.py                    # Sincronizacion completa idempotente + poda de obsoletos
-python scripts/setup.py --check            # Verificar drift sin modificar archivos (exit 0 si esta al dia)
-python scripts/setup.py --only rea-video   # Actualizar un solo paquete por id
-python scripts/setup.py --category 08      # Sincronizar una sola categoria (01..08)
-python scripts/setup.py --workers 8        # Ajustar concurrencia de clonado paralelo
-python scripts/setup.py --target-dir /ruta # Materializar en un directorio alternativo
-```
-
----
-
-## Estructura del Repositorio
-
-```text
-video-skills/
-├── README.md                          # Guia de uso y arquitectura
-├── skills.MD                          # Router maestro para el agente IA (matriz, catalogo y pipelines)
-├── AGENTS.md                          # Protocolo autonomo de auditoria, descubrimiento, no-duplicacion y git push
-├── manifest/
-│   └── skills-manifest.json           # Fuente unica de verdad (1 capability_id unico por paquete)
-├── custom-skills/                     # Unicamente skills propias/hubs ligeros sin repo upstream (~128 KB)
-├── scripts/
-│   ├── setup.py                       # Motor cross-platform idempotente de clonado y sincronizacion
-│   ├── setup.ps1                      # Lanzador rapido Windows PowerShell
-│   ├── setup.sh                       # Lanzador rapido macOS / Linux
-│   └── audit.py                       # Validador de integridad, rutas en skills.MD y cero duplicados
-└── skills/                            # (En .gitignore) Arbol generado automaticamente por setup.py
-    ├── 01-video-engines-and-orchestration/      # OpenMontage, HyperFrames, Remotion Official, Stitch-Remotion, Toolkit, MotionClone, Awesome Index
-    ├── 02-motion-graphics-and-editorial/        # Editorial Vox Suite, iArt (18 packs + verify), Barty, MotionMaxxing, OneTake, Lemo-Opuscar, gbro Collage B-roll
-    ├── 03-video-editing-and-shorts/             # FFmpeg (kajisho5 + core), Ghost Editor, Auto-Editor, Claude Shorts, Rea-Video, Video QA, Color Grading
-    ├── 04-3d-web-animation-and-capture/         # GSAP, Three.js (determinism + CloudAI-X + Awesome Graphics), Blender 3D + Short-Film QA, Manim CE, Playwright CLI, Pillow, Recordly, Claude Animation Base (p5.brush), Roblox Style Video (R6/R15/Luau), Roblox Reels (In This Town), Claude Animation Skills (16 viral packs), Roblox AI Skills (Cutscenes/VFX), Muse Stylized (Stickman/Diorama/Hidup)
-    ├── 05-audio-sfx-transcription-and-media/    # yt-dlp, Faster-Whisper, Qwen3-TTS, OmniVoice, Earshot, Real-SFX, Sound Design, Openverse SFX & Images
-    ├── 06-discovery-and-meta-skills/            # Find-Skills (skills.sh), NVIDIA SkillSpector (auditoria de seguridad pre-instalacion)
-    ├── 07-quality-tokens-memory-and-anti-slop/  # Superpowers, Stop-Slop, Impeccable, Animation Craft, Awesome Design MD, Modern Web, Headroom, Caveman, Context-Mode, Claude-Mem, Watermarks-Remover
-    └── 08-scriptwriting-hooks-and-storytelling/ # Technical Director Prompt, Procedural Short-Film Directing, Screenwriting & Sitcom Comedy, Retention Audit, WATCH Short-Form Script, Viral Hooks 100, YouTube Script, Technical Script, Ad/UGC Scripts, Short Drama Storyboard, Video Shotcraft, Cinematography, YouTube Thumbnail
-```
-
----
-
-## Como lo Usa y Mantiene un Agente IA
-
-1. **Produccion de video**: el agente lee [`skills.MD`](./skills.MD), consulta la Matriz de Decision Rapida y carga solo las 2-5 skills exactas de `skills/` necesarias para la tarea.
-2. **Mantenimiento y evolucion autonoma**: el agente sigue [`AGENTS.md`](./AGENTS.md) para:
-   - Sincronizar y verificar que las skills actuales sigan vigentes (`setup.py` + `audit.py`).
-   - Descubrir nuevas skills actuales (`find-skills` + `awesome-claude-video-skills` + GitHub).
-   - Pasar el **Filtro de Seguridad (`NVIDIA SkillSpector`)** y el **Filtro Estricto de No-Duplicacion** (prohibido agregar skills redundantes; si una nueva es superior, reemplaza a la anterior).
-   - Actualizar `manifest/skills-manifest.json`, `skills.MD` y `README.md`, validar idempotencia, hacer commit limpio y subir al remoto.
-
----
-
-## Dependencias de Runtime Local (Opcionales, Bajo Demanda)
-
-El setup de skills solo requiere `git` y `python 3.10+`. Instala los runtimes de video solo cuando ejecutes un proyecto concreto:
-
-```powershell
-# Binarios base (Windows con winget)
-winget install Gyan.FFmpeg
-winget install yt-dlp.yt-dlp
-
-# Python (en entorno virtual dedicado)
-pip install faster-whisper Pillow librosa scipy soundfile
-pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
-# Voz actuada local GPU (CUDA): pip install torch torchaudio qwen-tts
-
-# Node / Web / Motion engines
-npm install -g @playwright/cli
-# Proyectos Remotion: npx create-video@latest
-```
+Usa un destino nuevo o una exportación idéntica. La copia conserva la estructura por categoría y se detiene si encuentra un archivo distinto. `--check` solo lee. Para actualizar una biblioteca publicada, usa Git. La incorporación de nuevas revisiones se hace por selección y revisión según [AGENTS.md](AGENTS.md).
