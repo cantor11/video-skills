@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "repository": "https://github.com/cantor11/video-skills",
-  "description": "Declarative, deduplicated, idempotent manifest for the AI Video Creation Skills Suite. Every entry owns a strictly unique capability_id.",
+  "description": "Catálogo de paquetes versionados en skills/. Cada capacidad tiene una ruta y una fuente identificables.",
   "categories": [
     "01-video-engines-and-orchestration",
     "02-motion-graphics-and-editorial",
@@ -19,12 +19,15 @@
       "category": "01-video-engines-and-orchestration",
       "target": "01-video-engines-and-orchestration/openmontage",
       "capability_id": "end-to-end-video-orchestrator",
-      "distinct_role": "Multi-stage agentic video production pipelines (12 YAML pipelines, zero-key routes, production notes).",
-      "source_type": "git",
-      "repo": "OpenMontageInc/OpenMontage",
-      "mode": "sparse",
-      "include": ["skills", "pipeline_defs", "styles", "schemas", "AGENT_GUIDE.md", "AGENTS.md", "README.md", "LICENSE"],
-      "custom_overlay": true
+      "distinct_role": "Organizar el guion, la búsqueda de recursos y el montaje de producciones por etapas.",
+      "sources": [
+        {
+          "repo": "OpenMontageInc/OpenMontage",
+          "revision": "cdf36a075870201b164c1d865c00dbf7243c9ac0",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "hyperframes",
@@ -32,23 +35,42 @@
       "category": "01-video-engines-and-orchestration",
       "target": "01-video-engines-and-orchestration/hyperframes",
       "capability_id": "html-gsap-deterministic-engine",
-      "distinct_role": "Deterministic HTML/CSS/SVG/GSAP seek(t) video engine by HeyGen (9 skills incl. reverse-any-video).",
-      "source_type": "git",
-      "repo": "heygen-com/hyperframes",
-      "mode": "sparse",
-      "include": ["skills", "themes", "DESIGN.md", "AGENTS.md", "README.md", "LICENSE"]
+      "distinct_role": "Componer HTML, CSS, SVG y GSAP con una línea de tiempo reproducible y exportar con HyperFrames.",
+      "sources": [
+        {
+          "repo": "heygen-com/hyperframes",
+          "revision": "e632441f460f36461756c177456c9fe513f0783e",
+          "paths": [
+            "skills/figma",
+            "skills/hyperframes-cli",
+            "skills/hyperframes-registry",
+            "skills/hyperframes",
+            "skills/media-use",
+            "skills/remotion-to-hyperframes",
+            "skills/reverse-any-video",
+            "skills/slideshow",
+            "skills/style-sampling"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 9
     },
     {
       "id": "remotion-official",
-      "name": "Remotion Official Skills",
+      "name": "Remotion (guía de estudio)",
       "category": "01-video-engines-and-orchestration",
       "target": "01-video-engines-and-orchestration/remotion-official",
       "capability_id": "remotion-react-engine",
-      "distinct_role": "Official Remotion React/TypeScript programmatic video skills (captions, render, markup, multimedia, elements).",
-      "source_type": "git",
-      "repo": "remotion-dev/skills",
-      "mode": "sparse",
-      "include": ["skills", "README.md", "LICENSE"]
+      "distinct_role": "Preparar secuencias React, subtítulos y renders locales con Remotion. Incluye una guía de estudio y acceso a la fuente oficial.",
+      "sources": [
+        {
+          "repo": "remotion-dev/skills",
+          "revision": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "stitch-remotion",
@@ -56,11 +78,18 @@
       "category": "01-video-engines-and-orchestration",
       "target": "01-video-engines-and-orchestration/stitch-remotion",
       "capability_id": "ui-design-to-remotion",
-      "distinct_role": "Google Labs workflow converting Stitch UI screens and design mockups into animated Remotion product walkthroughs.",
-      "source_type": "git",
-      "repo": "google-labs-code/stitch-skills",
-      "mode": "skills-filter",
-      "skill_names": ["remotion"]
+      "distinct_role": "Convertir pantallas y proyectos de Stitch en recorridos animados con Remotion.",
+      "sources": [
+        {
+          "repo": "google-labs-code/stitch-skills",
+          "revision": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+          "paths": [
+            "plugins/stitch-build/skills/remotion"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "remotion-video-toolkit",
@@ -68,10 +97,15 @@
       "category": "01-video-engines-and-orchestration",
       "target": "01-video-engines-and-orchestration/remotion-video-toolkit",
       "capability_id": "remotion-effects-transitions",
-      "distinct_role": "Production VFX, shader-like transitions, and compositing recipes for Remotion.",
-      "source_type": "git",
-      "repo": "shreefentsar/remotion-video-toolkit",
-      "mode": "skills-filter"
+      "distinct_role": "Calcular solapes, máscaras y transiciones entre escenas de Remotion.",
+      "sources": [
+        {
+          "repo": "shreefentsar/remotion-video-toolkit",
+          "revision": "81a412e7872f21f4989e4c07f48cc5b494c294a9",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "motionclone",
@@ -79,12 +113,15 @@
       "category": "01-video-engines-and-orchestration",
       "target": "01-video-engines-and-orchestration/motionclone",
       "capability_id": "generative-motion-cloning",
-      "distinct_role": "ICLR 2025 training-free generative camera/object motion transfer from reference video via CUDA diffusion.",
-      "source_type": "git",
-      "repo": "LPengYang/MotionClone",
-      "mode": "sparse",
-      "include": ["configs", "i2v_video_sample.py", "t2v_video_sample.py", "README.md"],
-      "custom_overlay": true
+      "distinct_role": "Transferir el movimiento de una cámara u objeto a una secuencia generada en GPU.",
+      "sources": [
+        {
+          "repo": "LPengYang/MotionClone",
+          "revision": "8b3d937f005a90c2950c2ec96332fa5c34190c70",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "awesome-claude-video-skills",
@@ -92,42 +129,90 @@
       "category": "01-video-engines-and-orchestration",
       "target": "01-video-engines-and-orchestration/awesome-claude-video-skills",
       "capability_id": "curated-video-skills-index",
-      "distinct_role": "Local security-graded (SAFE) benchmark index of 560+ open-source AI video skills for discovery.",
-      "source_type": "git",
-      "repo": "zhuyansen/awesome-claude-video-skills",
-      "mode": "sparse",
-      "include": ["README.md", "LICENSE"],
-      "custom_overlay": true
+      "distinct_role": "Comparar proyectos de vídeo por categoría y consultar las pruebas del índice externo.",
+      "sources": [
+        {
+          "repo": "zhuyansen/awesome-claude-video-skills",
+          "revision": "6ba18e924a9a53afe04e1bf4e3a717500d5b0ede",
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
-
+    {
+      "id": "comfyui-media-workflows",
+      "name": "ComfyUI",
+      "category": "01-video-engines-and-orchestration",
+      "target": "01-video-engines-and-orchestration/comfyui-media-workflows",
+      "capability_id": "comfyui-graph-preflight",
+      "distinct_role": "Inspeccionar el grafo, las clases de nodos y las dependencias de modelos antes de ejecutar un flujo local.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/runtime-assembly/comfyui-media-workflows"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
     {
       "id": "editorial-motion-graphics",
       "name": "Editorial Motion Graphics Suite",
       "category": "02-motion-graphics-and-editorial",
       "target": "02-motion-graphics-and-editorial/editorial-motion-graphics",
       "capability_id": "editorial-vox-motion",
-      "distinct_role": "Printed-not-lit documentary, Vox paper-cut, article highlights, terminal inserts, and launch film briefs.",
-      "source_type": "git-multi",
+      "distinct_role": "Animar recortes de prensa, titulares, citas y terminales con una estética editorial.",
       "sources": [
         {
-          "subtarget": "motion-graphics-charlie947",
           "repo": "charlie947/motion-graphics-skills",
-          "mode": "sparse",
-          "include": ["skills", "README.md"]
+          "revision": "229022ebca76972e119e36ada23a1648d51665ab",
+          "paths": [
+            "skills/animated-chart",
+            "skills/apple-launch-film",
+            "skills/brand-intake",
+            "skills/launch-video",
+            "skills/loop-cover",
+            "skills/milestone-reveal",
+            "skills/model-showdown",
+            "skills/motion-brief-writer",
+            "skills/motion-effects",
+            "skills/motion-prompt-writer",
+            "skills/newsletter-promo",
+            "skills/reel-export",
+            "skills/reference-to-motion",
+            "skills/title-sequence-3d",
+            "skills/vox-explainer"
+          ],
+          "subtarget": "motion-graphics-charlie947",
+          "license": "LICENSE"
         },
         {
-          "subtarget": "remotion-motion-graphics-skill",
           "repo": "Liamrjohnston/remotion-motion-graphics-skill",
-          "mode": "sparse",
-          "include": ["skills", "README.md"]
+          "revision": "b860c7921f2220b9e2a84e815ba0ae7b10858f08",
+          "paths": [
+            "skills/article-highlights",
+            "skills/cinematic-camera",
+            "skills/motion-graphics",
+            "skills/terminal-inserts"
+          ],
+          "subtarget": "remotion-motion-graphics-skill",
+          "license": "LICENSE"
         },
         {
-          "subtarget": "vox-style-hyperframes",
           "repo": "Cele-san/vox-style-animation",
-          "mode": "sparse",
-          "include": ["skills", "README.md"]
+          "revision": "598760469edb55686208310652767a61d09f9793",
+          "paths": [
+            "skills/vox-style-animation"
+          ],
+          "subtarget": "vox-style-hyperframes",
+          "license": "LICENSE"
         }
-      ]
+      ],
+      "skill_count": 20
     },
     {
       "id": "iart-motion-skills",
@@ -135,29 +220,213 @@
       "category": "02-motion-graphics-and-editorial",
       "target": "02-motion-graphics-and-editorial/iart-motion-skills",
       "capability_id": "modular-motion-library",
-      "distinct_role": "Modular motion design packs (charts, maps, kinetic type, lower thirds, ads, TikTok, WebGL) plus MP4 verify scripts.",
-      "source_type": "git-multi",
+      "distinct_role": "Animar mapas, datos, rótulos, ilustraciones y anuncios. Revisar el resultado con las utilidades de verificación.",
       "sources": [
-        { "subtarget": "_core", "repo": "iart-ai/motion-skills", "mode": "sparse", "include": ["tools", "README.md", "LICENSE"] },
-        { "subtarget": "ad-video-skills", "repo": "iart-ai/ad-video-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "b-roll-skills", "repo": "iart-ai/b-roll-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "data-animation-skills", "repo": "iart-ai/data-animation-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "ecommerce-video-skills", "repo": "iart-ai/ecommerce-video-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "explainer-video-skills", "repo": "iart-ai/explainer-video-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "freelance-motion-skills", "repo": "iart-ai/freelance-motion-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "generative-illustration-skills", "repo": "iart-ai/generative-illustration-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "javascript-animation-skills", "repo": "iart-ai/javascript-animation-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "kinetic-typography-skills", "repo": "iart-ai/kinetic-typography-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "lower-thirds-skills", "repo": "iart-ai/lower-thirds-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "map-animation-skills", "repo": "iart-ai/map-animation-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "motion-design-skills", "repo": "iart-ai/motion-design-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "talking-head-skills", "repo": "iart-ai/talking-head-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "text-message-video-skills", "repo": "iart-ai/text-message-video-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "tiktok-video-skills", "repo": "iart-ai/tiktok-video-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "web-animation-skills", "repo": "iart-ai/web-animation-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "webgl-animation-skills", "repo": "iart-ai/webgl-animation-skills", "mode": "sparse", "include": ["skills"] },
-        { "subtarget": "youtube-video-skills", "repo": "iart-ai/youtube-video-skills", "mode": "sparse", "include": ["skills"] }
-      ]
+        {
+          "repo": "iart-ai/motion-skills",
+          "revision": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+          "subtarget": "_core",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/ad-video-skills",
+          "revision": "b4375b43d573c0a93257bcfbcdd907ce7d83be1d",
+          "paths": [
+            "skills/ad-creative-video",
+            "skills/testimonial-video"
+          ],
+          "subtarget": "ad-video-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/b-roll-skills",
+          "revision": "bcd56742a8a99edaa699a6f7bc5a45922a8ec567",
+          "paths": [
+            "skills/talking-head-b-roll"
+          ],
+          "subtarget": "b-roll-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/data-animation-skills",
+          "revision": "49b0d47ab08621292daaf61ef4074f8532b5535f",
+          "paths": [
+            "skills/animated-infographic",
+            "skills/chart-animation",
+            "skills/presentation-video"
+          ],
+          "subtarget": "data-animation-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/ecommerce-video-skills",
+          "revision": "18bdc66e5bceb440dfeb48a933de5bce1bb33312",
+          "paths": [
+            "skills/photo-slideshow",
+            "skills/product-demo-video",
+            "skills/promo-video"
+          ],
+          "subtarget": "ecommerce-video-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/explainer-video-skills",
+          "revision": "9daaea4699611882d85b250ac75a9ae28ffc399e",
+          "paths": [
+            "skills/diagram-animation",
+            "skills/explainer-video",
+            "skills/isometric-animation",
+            "skills/repo-launch-video",
+            "skills/whiteboard-animation",
+            "skills/wrapped-video"
+          ],
+          "subtarget": "explainer-video-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/freelance-motion-skills",
+          "revision": "fbee875e94fd2c8cbc499b7d259a1d228220516a",
+          "paths": [
+            "skills/brand-motion-guidelines",
+            "skills/client-revisions",
+            "skills/creative-brief",
+            "skills/motion-pricing",
+            "skills/video-delivery-specs"
+          ],
+          "subtarget": "freelance-motion-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/generative-illustration-skills",
+          "revision": "0663e9c405ebb3d9f06bdfbe212ab977a096ddd5",
+          "paths": [
+            "skills/generative-illustration"
+          ],
+          "subtarget": "generative-illustration-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/javascript-animation-skills",
+          "revision": "096fc18e7db291ea4e00f124df5da370113156b6",
+          "paths": [
+            "skills/javascript-animation",
+            "skills/soundtrack"
+          ],
+          "subtarget": "javascript-animation-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/kinetic-typography-skills",
+          "revision": "d87bc83a5f143e6277738d6745b238aae408751d",
+          "paths": [
+            "skills/kinetic-typography"
+          ],
+          "subtarget": "kinetic-typography-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/lower-thirds-skills",
+          "revision": "58d3623da95a2c97a4890a2d3f6d9d67e040b3d7",
+          "paths": [
+            "skills/lower-thirds"
+          ],
+          "subtarget": "lower-thirds-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/map-animation-skills",
+          "revision": "b612231d0c3b084dca47cc244c6802728d68d4c1",
+          "paths": [
+            "skills/map-animation"
+          ],
+          "subtarget": "map-animation-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/motion-design-skills",
+          "revision": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+          "paths": [
+            "skills/after-effects",
+            "skills/animation-principles",
+            "skills/beat-sync-editing",
+            "skills/color-motion",
+            "skills/logo-animation",
+            "skills/motion-art-direction",
+            "skills/motion-background",
+            "skills/remotion-video",
+            "skills/shot-composition"
+          ],
+          "subtarget": "motion-design-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/talking-head-skills",
+          "revision": "eac1f6b01467f6f95d8ab7602310ba0ff67ed91b",
+          "paths": [
+            "skills/talking-head"
+          ],
+          "subtarget": "talking-head-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/text-message-video-skills",
+          "revision": "f19d6d8d0ed470e5e8a32764389f0784563fa319",
+          "paths": [
+            "skills/text-message-animation"
+          ],
+          "subtarget": "text-message-video-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/tiktok-video-skills",
+          "revision": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+          "paths": [
+            "skills/caption-animation",
+            "skills/countdown-video",
+            "skills/short-form-video"
+          ],
+          "subtarget": "tiktok-video-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/web-animation-skills",
+          "revision": "4aeef54b92e68befcc13c78474921daffb879e81",
+          "paths": [
+            "skills/60fps-animation",
+            "skills/accessible-animation",
+            "skills/ascii-animation",
+            "skills/glassmorphism",
+            "skills/gsap-web",
+            "skills/lottie-animation",
+            "skills/micro-interaction",
+            "skills/page-transition-animation",
+            "skills/svg-animation"
+          ],
+          "subtarget": "web-animation-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/webgl-animation-skills",
+          "revision": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+          "paths": [
+            "skills/particle-system",
+            "skills/shader-glsl"
+          ],
+          "subtarget": "webgl-animation-skills",
+          "license": "LICENSE"
+        },
+        {
+          "repo": "iart-ai/youtube-video-skills",
+          "revision": "56115b5b31972e8cd63d9682ec90d7e06d991b86",
+          "paths": [
+            "skills/audiogram",
+            "skills/youtube-intro-outro"
+          ],
+          "subtarget": "youtube-video-skills",
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 53
     },
     {
       "id": "barty-motion-graphics",
@@ -165,11 +434,23 @@
       "category": "02-motion-graphics-and-editorial",
       "target": "02-motion-graphics-and-editorial/barty-motion-graphics",
       "capability_id": "talking-head-broll-motion",
-      "distinct_role": "Talking-head animated B-roll, subject/object separation, and 3-tier energy explainers.",
-      "source_type": "git",
-      "repo": "Barty-Bart/motion-graphics",
-      "mode": "sparse",
-      "include": ["skills", "docs", "README.md"]
+      "distinct_role": "Separar sujetos e integrar planos de apoyo animados en vídeos a cámara.",
+      "sources": [
+        {
+          "repo": "Barty-Bart/motion-graphics",
+          "revision": "3d83d987d658601d8a1269eb691622bdcd427335",
+          "paths": [
+            "skills/explainer-default",
+            "skills/explainer-engaging",
+            "skills/explainer-high-energy",
+            "skills/motion-broll",
+            "skills/object-separation",
+            "skills/sound-effects"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 6
     },
     {
       "id": "motionmaxxing",
@@ -177,10 +458,18 @@
       "category": "02-motion-graphics-and-editorial",
       "target": "02-motion-graphics-and-editorial/motionmaxxing",
       "capability_id": "motion-anti-slop-polish",
-      "distinct_role": "Art direction and motion critique system transforming generic AI-slop motion videos into designer-grade films.",
-      "source_type": "git",
-      "repo": "Tejashmakwana/motionmaxxing",
-      "mode": "skills-filter"
+      "distinct_role": "Afinar la dirección de arte, el ritmo, la composición y la mezcla de una pieza animada.",
+      "sources": [
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "revision": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+          "paths": [
+            "."
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "onetake",
@@ -188,33 +477,70 @@
       "category": "02-motion-graphics-and-editorial",
       "target": "02-motion-graphics-and-editorial/onetake",
       "capability_id": "continuous-camera-motion",
-      "distinct_role": "Single-continuous-camera motion graphics where every beat morphs into the next without slide cuts.",
-      "source_type": "git",
-      "repo": "feitangyuan/onetake",
-      "mode": "skills-filter"
+      "distinct_role": "Conectar escenas en un plano secuencia con una trayectoria continua de cámara.",
+      "sources": [
+        {
+          "repo": "feitangyuan/onetake",
+          "revision": "10ca725efa17697e31fd48394df0921b18509d97",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "lemo-opuscar",
-      "name": "Lemo-Opuscar (99 Film Styles)",
+      "name": "Lemo-Opuscar",
       "category": "02-motion-graphics-and-editorial",
       "target": "02-motion-graphics-and-editorial/lemo-opuscar",
       "capability_id": "coded-film-styles-catalog",
-      "distinct_role": "Catalog of 99 executable film visual styles and style prompts for code-rendered movies.",
-      "source_type": "git",
-      "repo": "lemomo-ai/lemo-opuscar",
-      "mode": "skills-filter"
+      "distinct_role": "Elegir una dirección de arte con pruebas de estilo y consultar el índice externo de referencias.",
+      "sources": [
+        {
+          "repo": "lemomo-ai/lemo-opuscar",
+          "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
-
+    {
+      "id": "audio-reactive-video-composition",
+      "name": "Animación reactiva al audio",
+      "category": "02-motion-graphics-and-editorial",
+      "target": "02-motion-graphics-and-editorial/audio-reactive-video-composition",
+      "capability_id": "audio-feature-driven-motion",
+      "distinct_role": "Vincular bandas, pulsos y envolventes a parámetros visuales con muestreo estable por fotograma.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/runtime-assembly/audio-reactive-video-composition"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
     {
       "id": "ffmpeg-skill-kajisho5",
       "name": "FFmpeg Skill (kajisho5)",
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/ffmpeg-skill-kajisho5",
       "capability_id": "ffmpeg-local-editor",
-      "distinct_role": "Structured local FFmpeg agent editor with 42 typed tools, MCP server, captions, reframe, and loudness control.",
-      "source_type": "git",
-      "repo": "kajisho5/ffmpeg-skill",
-      "mode": "full-clean"
+      "distinct_role": "Pedir cortes, transiciones, ajuste de encuadre y conversión de formatos a la CLI ffmpeg-skill.",
+      "sources": [
+        {
+          "repo": "kajisho5/ffmpeg-skill",
+          "revision": "0fb5316d31e568f06b5c96856d1f892d503e3449",
+          "paths": [
+            "skills/ffmpeg-skill"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "ffmpeg-core-reference",
@@ -222,8 +548,8 @@
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/ffmpeg-core-reference",
       "capability_id": "ffmpeg-filtergraph-reference",
-      "distinct_role": "Low-level CLI recipes for custom filter_complex graphs, ProRes 4444 alpha, sidechain ducking, loudnorm, and contact sheets.",
-      "source_type": "custom"
+      "distinct_role": "Construir filtros, componer con transparencia, medir sonoridad y generar hojas de contacto con FFmpeg.",
+      "skill_count": 1
     },
     {
       "id": "ghost-editor",
@@ -231,10 +557,15 @@
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/ghost-editor",
       "capability_id": "talking-head-auto-editor",
-      "distinct_role": "Turns raw talking-head footage into styled reels using 19 curated editing styles, recipes, and taste profiles.",
-      "source_type": "git",
-      "repo": "kurbaitaev/ghost-editor",
-      "mode": "full-clean"
+      "distinct_role": "Seleccionar tomas, recortar pausas y reencuadrar una intervención a cámara para un reel vertical.",
+      "sources": [
+        {
+          "repo": "kurbaitaev/ghost-editor",
+          "revision": "daff16f62155f4d21877700dcc69c5b0bfb5a48f",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "auto-editor",
@@ -242,11 +573,20 @@
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/auto-editor",
       "capability_id": "silence-cut-nle-export",
-      "distinct_role": "Automated silence/motion cutting, transcript editing, transitions, and NLE XML export (Premiere/DaVinci/FCP).",
-      "source_type": "git",
-      "repo": "wyattblue/auto-editor",
-      "mode": "skills-filter",
-      "skill_names": ["auto-editor-transcribe", "auto-editor-export", "auto-editor-transitions"]
+      "distinct_role": "Transcribir y exportar cortes y transiciones a editores como Premiere, DaVinci o Final Cut.",
+      "sources": [
+        {
+          "repo": "wyattblue/auto-editor",
+          "revision": "5473abee04c3531df751cb6b9c37820baf803171",
+          "paths": [
+            "skills/auto-editor-transcribe",
+            "skills/auto-editor-export",
+            "skills/auto-editor-transitions"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 3
     },
     {
       "id": "claude-shorts",
@@ -254,10 +594,18 @@
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/claude-shorts",
       "capability_id": "longform-to-shorts-clipper",
-      "distinct_role": "Extracts viral vertical Shorts/Reels from long-form videos/podcasts with AI segment scoring and cursor tracking.",
-      "source_type": "git",
-      "repo": "agricidaniel/claude-shorts",
-      "mode": "full-clean"
+      "distinct_role": "Localizar fragmentos de un pódcast o vídeo largo y adaptarlos a formato vertical.",
+      "sources": [
+        {
+          "repo": "agricidaniel/claude-shorts",
+          "revision": "a369fad9d84287edbb8fa3ab515f268e770f683b",
+          "paths": [
+            "."
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "rea-video",
@@ -265,11 +613,18 @@
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/rea-video",
       "capability_id": "video-reverse-engineering",
-      "distinct_role": "Shot-by-shot reverse engineering of any reference video into layered VIDEO.md + report.html + remake plans.",
-      "source_type": "git",
-      "repo": "JuneYaooo/rea-video",
-      "mode": "sparse",
-      "include": ["skills", "rea_video", "scripts", "docs/videomd.md", "AGENTS.md", "pyproject.toml", "README.md", "LICENSE", "NOTICE"]
+      "distinct_role": "Desglosar una referencia autorizada plano por plano y documentarla en `VIDEO.md`.",
+      "sources": [
+        {
+          "repo": "JuneYaooo/rea-video",
+          "revision": "ca688a72c921df6c8f0a9bcf2b6016641b468df3",
+          "paths": [
+            "skills/rea-video"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "video-qa-and-review",
@@ -277,22 +632,24 @@
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/video-qa-and-review",
       "capability_id": "multimodal-video-qa",
-      "distinct_role": "Post-render multimodal QA and Remotion composition critique before delivering any MP4.",
-      "source_type": "git-multi",
+      "distinct_role": "Comparar el montaje con el guion técnico y localizar problemas de imagen, ritmo y sonido.",
       "sources": [
         {
-          "subtarget": "watch-video",
           "repo": "coreyhaines31/makerskills",
-          "mode": "skills-filter",
-          "skill_names": ["watch-video"]
+          "revision": "d1ca17e61d017b2c68570e7b5261546efcda88d2",
+          "paths": [
+            "skills/watch-video"
+          ],
+          "subtarget": "watch-video",
+          "license": "LICENSE"
         },
         {
-          "subtarget": "remotion-video-reviewer",
           "repo": "ncklrs/startup-os-skills",
-          "mode": "skills-filter",
-          "skill_names": ["remotion-video-reviewer"]
+          "revision": "916259640e86c4cdb64e69a2aee35e78a638a487",
+          "reference_only": true
         }
-      ]
+      ],
+      "skill_count": 2
     },
     {
       "id": "color-grading-finishing",
@@ -300,24 +657,104 @@
       "category": "03-video-editing-and-shorts",
       "target": "03-video-editing-and-shorts/color-grading-finishing",
       "capability_id": "color-grading-finishing",
-      "distinct_role": "Post-production color grading, LUT pipelines, contrast balancing, and filmic finishing.",
-      "source_type": "git",
-      "repo": "calesthio/generative-media-skills",
-      "mode": "skills-filter",
-      "skill_names": ["color-grading-finishing"]
+      "distinct_role": "Ajustar el balance tonal y el color, aplicar LUT y revisar el acabado de imagen.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/post-production/color-grading-finishing"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
-
+    {
+      "id": "vfx-compositing",
+      "name": "Composición VFX",
+      "category": "03-video-editing-and-shorts",
+      "target": "03-video-editing-and-shorts/vfx-compositing",
+      "capability_id": "live-action-vfx-compositing",
+      "distinct_role": "Integrar capas, máscaras y fondos con seguimiento de cámara, bordes y grano coherentes.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/post-production/vfx-compositing"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "media-qc-delivery",
+      "name": "Control de entrega",
+      "category": "03-video-editing-and-shorts",
+      "target": "03-video-editing-and-shorts/media-qc-delivery",
+      "capability_id": "delivery-package-integrity",
+      "distinct_role": "Verificar los archivos entregables, sus sumas SHA-256 y las variantes por destino.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/governance-delivery/media-qc-delivery"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "captions-media-accessibility",
+      "name": "Subtítulos accesibles",
+      "category": "03-video-editing-and-shorts",
+      "target": "03-video-editing-and-shorts/captions-media-accessibility",
+      "capability_id": "accessible-timed-text",
+      "distinct_role": "Revisar SRT y WebVTT, identificar hablantes y sonidos, y comprobar solapes y velocidad de lectura.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/audio-craft/captions-media-accessibility"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
     {
       "id": "gsap-skills",
       "name": "GSAP Official Skills",
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/gsap-skills",
       "capability_id": "gsap-timeline-animation",
-      "distinct_role": "Official GreenSock skills (8 skills: core, timeline, plugins, scrolltrigger, react, performance, utils).",
-      "source_type": "git",
-      "repo": "greensock/gsap-skills",
-      "mode": "sparse",
-      "include": ["skills", "README.md", "LICENSE"]
+      "distinct_role": "Construir y optimizar líneas de tiempo en GSAP con SVG, Canvas y React.",
+      "sources": [
+        {
+          "repo": "greensock/gsap-skills",
+          "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+          "paths": [
+            "skills/gsap-core",
+            "skills/gsap-frameworks",
+            "skills/gsap-performance",
+            "skills/gsap-plugins",
+            "skills/gsap-react",
+            "skills/gsap-scrolltrigger",
+            "skills/gsap-timeline",
+            "skills/gsap-utils"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 8
     },
     {
       "id": "threejs-core-reference",
@@ -325,8 +762,8 @@
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/threejs-core-reference",
       "capability_id": "threejs-video-determinism",
-      "distinct_role": "Deterministic Three.js frame-accurate video rendering rules (seek(t), seeded PRNG, gamma/tone mapping, disposal).",
-      "source_type": "custom"
+      "distinct_role": "Reproducir el mismo cuadro en Three.js mediante un reloj controlado, semillas y gestión de recursos de GPU.",
+      "skill_count": 1
     },
     {
       "id": "threejs-skills-cloudai",
@@ -334,11 +771,35 @@
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/threejs-skills-cloudai",
       "capability_id": "threejs-r3f-engineering",
-      "distinct_role": "13 modular Three.js & React Three Fiber engineering skills (geometry, materials, shaders, lighting, postprocessing).",
-      "source_type": "git",
-      "repo": "cloudai-x/threejs-skills",
-      "mode": "sparse",
-      "include": ["skills", "README.md", "LICENSE"]
+      "distinct_role": "Aplicar materiales, iluminación, física, sombreadores y posprocesado con Three.js y React Three Fiber.",
+      "sources": [
+        {
+          "repo": "cloudai-x/threejs-skills",
+          "revision": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+          "paths": [
+            "skills/threejs-animation",
+            "skills/threejs-asset-pipeline",
+            "skills/threejs-audio",
+            "skills/threejs-exporters",
+            "skills/threejs-fundamentals",
+            "skills/threejs-geometry",
+            "skills/threejs-interaction",
+            "skills/threejs-labels",
+            "skills/threejs-lighting",
+            "skills/threejs-loaders",
+            "skills/threejs-materials",
+            "skills/threejs-performance",
+            "skills/threejs-physics",
+            "skills/threejs-postprocessing",
+            "skills/threejs-react-three-fiber",
+            "skills/threejs-shaders",
+            "skills/threejs-textures",
+            "skills/threejs-webxr"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 18
     },
     {
       "id": "blender-skills",
@@ -346,11 +807,21 @@
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/blender-skills",
       "capability_id": "blender-3d-pipeline",
-      "distinct_role": "Full Python bpy Blender pipeline (modeling, procedural materials, keyframe animation, GLB/FBX export).",
-      "source_type": "git",
-      "repo": "roble3/cc-blender-skill",
-      "mode": "skills-filter",
-      "skill_names": ["blender-modeling", "blender-materials", "blender-animation", "blender-export"]
+      "distinct_role": "Modelar, aplicar materiales, animar y exportar GLB o FBX en Blender.",
+      "sources": [
+        {
+          "repo": "roble3/cc-blender-skill",
+          "revision": "a2634b588e80265e796aa53f8ab178d75105c2af",
+          "paths": [
+            "plugin/skills/blender-modeling",
+            "plugin/skills/blender-materials",
+            "plugin/skills/blender-animation",
+            "plugin/skills/blender-export"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 4
     },
     {
       "id": "manim-skills",
@@ -358,11 +829,19 @@
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/manim-skills",
       "capability_id": "manim-math-animation",
-      "distinct_role": "3Blue1Brown-style mathematical, algorithmic, and technical diagram animations in Manim Community Edition.",
-      "source_type": "git",
-      "repo": "adithya-s-k/manim_skill",
-      "mode": "skills-filter",
-      "skill_names": ["manimce-best-practices", "manim-composer"]
+      "distinct_role": "Animar fórmulas, algoritmos y diagramas técnicos en Manim Community.",
+      "sources": [
+        {
+          "repo": "adithya-s-k/manim_skill",
+          "revision": "cef045011722d285692e3381d12d4d637da56e18",
+          "paths": [
+            "skills/manimce-best-practices",
+            "skills/manim-composer"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 2
     },
     {
       "id": "playwright-cli",
@@ -370,10 +849,18 @@
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/playwright-cli",
       "capability_id": "browser-capture-automation",
-      "distinct_role": "Deterministic headless browser capture for web app demos, HTML/WebGL frame dumps, and visual verification.",
-      "source_type": "git",
-      "repo": "microsoft/playwright-cli",
-      "mode": "skills-filter"
+      "distinct_role": "Capturar una aplicación web, recorrer sus estados y verificar el resultado visual.",
+      "sources": [
+        {
+          "repo": "microsoft/playwright-cli",
+          "revision": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+          "paths": [
+            "skills/playwright-cli"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "pillow-imaging",
@@ -381,8 +868,8 @@
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/pillow-imaging",
       "capability_id": "python-2d-overlay-imaging",
-      "distinct_role": "Programmatic RGBA lower thirds, thumbnails, alpha compositing, LANCZOS supersampling, and rawvideo FFmpeg pipes.",
-      "source_type": "custom"
+      "distinct_role": "Generar rótulos RGBA, miniaturas y capas transparentes con Pillow para FFmpeg.",
+      "skill_count": 1
     },
     {
       "id": "recordly",
@@ -390,25 +877,91 @@
       "category": "04-3d-web-animation-and-capture",
       "target": "04-3d-web-animation-and-capture/recordly",
       "capability_id": "screen-demo-recording",
-      "distinct_role": "Open-source screen recorder and software demo editor with automatic zooms and smooth cursor paths.",
-      "source_type": "git",
-      "repo": "webadderallorg/Recordly",
-      "mode": "sparse",
-      "include": ["docs", "README.md", "LICENSE.md", "EXTENSIONS.md"],
-      "custom_overlay": true
+      "distinct_role": "Grabar una demostración con acercamientos automáticos y suavizado de cursor.",
+      "sources": [
+        {
+          "repo": "webadderallorg/Recordly",
+          "revision": "58d2c41f4d81f92faafc3941391da384d2bd9f9d",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
-
+    {
+      "id": "2d-character-rig-animation",
+      "name": "Rig de personajes 2D",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/2d-character-rig-animation",
+      "capability_id": "puppet-rig-animation",
+      "distinct_role": "Preparar articulaciones, pivotes, deformaciones y poses para animación de marionetas.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/creative-direction/2d-character-rig-animation"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "neural-reality-capture",
+      "name": "Captura de escenas reales",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/neural-reality-capture",
+      "capability_id": "real-scene-reconstruction",
+      "distinct_role": "Planificar cobertura, calibración y reconstrucción por fotogrametría, NeRF o Gaussian splatting.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/3d-craft/neural-reality-capture"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "virtual-production-icvfx",
+      "name": "Producción virtual",
+      "category": "04-3d-web-animation-and-capture",
+      "target": "04-3d-web-animation-and-capture/virtual-production-icvfx",
+      "capability_id": "in-camera-virtual-production",
+      "distinct_role": "Preparar tracking de cámara, sincronización y pruebas de rodaje en escenarios LED.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/runtime-assembly/virtual-production-icvfx"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
     {
       "id": "yt-dlp",
       "name": "yt-dlp Media Ingestion",
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/yt-dlp",
       "capability_id": "media-url-ingestion",
-      "distinct_role": "Downloads source videos, WAV stems, SRT captions, and timestamp slices from YouTube and 1000+ platforms.",
-      "source_type": "git",
-      "repo": "lwmxiaobei/yt-dlp-skill",
-      "mode": "skills-filter",
-      "custom_overlay": true
+      "distinct_role": "Descargar fuentes autorizadas, audio, subtítulos o segmentos por tiempo.",
+      "sources": [
+        {
+          "repo": "lwmxiaobei/yt-dlp-skill",
+          "revision": "7ea92082e15ea19dc3f82e7fa24e155ebe4f44d3",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "faster-whisper",
@@ -416,11 +969,15 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/faster-whisper",
       "capability_id": "local-word-level-transcription",
-      "distinct_role": "4x faster local CTranslate2 speech-to-text with exact word_timestamps and Silero VAD for frame-synced captions.",
-      "source_type": "git",
-      "repo": "theplasmak/faster-whisper",
-      "mode": "skills-filter",
-      "custom_overlay": true
+      "distinct_role": "Transcribir localmente y obtener marcas por palabra y detección de actividad vocal.",
+      "sources": [
+        {
+          "repo": "theplasmak/faster-whisper",
+          "revision": "1c8d6a682c56813a540640babe49d9b270ea708c",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "qwen3-tts",
@@ -428,8 +985,8 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/qwen3-tts",
       "capability_id": "local-gpu-acted-tts",
-      "distinct_role": "Local CUDA Qwen3-TTS-12Hz-1.7B-VoiceDesign for expressive, non-robotic acted narration in Spanish/English without ref audio.",
-      "source_type": "custom"
+      "distinct_role": "Dirigir una narración expresiva con instrucciones de interpretación y síntesis local.",
+      "skill_count": 1
     },
     {
       "id": "omnivoice",
@@ -437,12 +994,15 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/omnivoice",
       "capability_id": "local-gpu-voice-cloning",
-      "distinct_role": "Lightweight 600-language zero-shot voice cloning at 40x real-time on local GPU from a 3-10s reference clip.",
-      "source_type": "git",
-      "repo": "k2-fsa/OmniVoice",
-      "mode": "sparse",
-      "include": ["docs", "examples", "README.md", "pyproject.toml", "LICENSE"],
-      "custom_overlay": true
+      "distinct_role": "Crear una voz de referencia autorizada y comprobar pronunciación y continuidad.",
+      "sources": [
+        {
+          "repo": "k2-fsa/OmniVoice",
+          "revision": "e3c7218c3b4ed7271d712a47f88085bda802bada",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "earshot",
@@ -450,11 +1010,18 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/earshot",
       "capability_id": "procedural-sfx-and-audio-audit",
-      "distinct_role": "Synthesizes custom foley/UI/ambient SFX in local CPU code and listens/audits LUFS and sync.",
-      "source_type": "git",
-      "repo": "Leonxlnx/earshot",
-      "mode": "sparse",
-      "include": ["skills", "commands", "docs", "README.md"]
+      "distinct_role": "Sintetizar efectos por código y revisar picos, sonoridad y sincronía.",
+      "sources": [
+        {
+          "repo": "Leonxlnx/earshot",
+          "revision": "613c86743cc912c1dbbbf7a8c54ac472184b5b05",
+          "paths": [
+            "skills/earshot"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "real-sfx",
@@ -462,11 +1029,15 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/real-sfx",
       "capability_id": "frame-synced-sfx-ducking",
-      "distinct_role": "Visual cue detection, 78 built-in CC0 sounds, frame-exact placement, dialogue ducking, and HyperFrames-to-AE bridge.",
-      "source_type": "git",
-      "repo": "Clipwing/skills",
-      "mode": "sparse",
-      "include": ["skills", "README.md"]
+      "distinct_role": "Sincronizar grabaciones propias al cuadro y atenuar efectos bajo la voz.",
+      "sources": [
+        {
+          "repo": "Clipwing/skills",
+          "revision": "edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "sound-design-foley",
@@ -474,11 +1045,18 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/sound-design-foley",
       "capability_id": "cinematic-sound-design",
-      "distinct_role": "Cinematic multi-layer audio architecture (room tone, spatial perspective, foley, risers/stingers, mix hierarchy).",
-      "source_type": "git",
-      "repo": "calesthio/generative-media-skills",
-      "mode": "skills-filter",
-      "skill_names": ["sound-design-foley"]
+      "distinct_role": "Diseñar ambientes, perspectiva y capas de sonido para una escena.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/audio-craft/sound-design-foley"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "openverse-sfx",
@@ -486,11 +1064,18 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/openverse-sfx",
       "capability_id": "cc-audio-sfx-search",
-      "distinct_role": "Zero-API-key Creative Commons audio/SFX search, librosa beat-matching, -16 LUFS mastering, and auto credits.txt.",
-      "source_type": "git",
-      "repo": "Varnan-Tech/opendirectory",
-      "mode": "skills-filter",
-      "skill_names": ["openverse-sfx"]
+      "distinct_role": "Buscar efectos y música con licencia abierta, sincronizar pulsos y registrar créditos.",
+      "sources": [
+        {
+          "repo": "Varnan-Tech/opendirectory",
+          "revision": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+          "paths": [
+            "skills/openverse-sfx"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "openverse-core-reference",
@@ -498,21 +1083,108 @@
       "category": "05-audio-sfx-transcription-and-media",
       "target": "05-audio-sfx-transcription-and-media/openverse-core-reference",
       "capability_id": "cc-editorial-image-search",
-      "distinct_role": "Direct REST API workflow for sourcing CC0/CC-BY editorial photographs, textures, and illustrations.",
-      "source_type": "custom"
+      "distinct_role": "Consultar Openverse para encontrar fotografías, texturas e ilustraciones y verificar su licencia.",
+      "skill_count": 1
     },
-
+    {
+      "id": "localization-dubbing-production",
+      "name": "Localización y doblaje",
+      "category": "05-audio-sfx-transcription-and-media",
+      "target": "05-audio-sfx-transcription-and-media/localization-dubbing-production",
+      "capability_id": "multilingual-dubbing",
+      "distinct_role": "Adaptar diálogos a otra región con glosario, duración por frase, consentimiento y control de sincronía.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/audio-craft/localization-dubbing-production"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "audio-mixing-mastering",
+      "name": "Mezcla y masterización",
+      "category": "05-audio-sfx-transcription-and-media",
+      "target": "05-audio-sfx-transcription-and-media/audio-mixing-mastering",
+      "capability_id": "multitrack-audio-mastering",
+      "distinct_role": "Mezclar pistas por buses, medir LUFS y pico real, y validar los másteres por destino.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/audio-craft/audio-mixing-mastering"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "CAUTION",
+      "skill_count": 1,
+      "review_note": "El medidor invoca un FFmpeg de confianza sobre archivos locales autorizados."
+    },
+    {
+      "id": "dialogue-editing-adr",
+      "name": "Edición de diálogo y ADR",
+      "category": "05-audio-sfx-transcription-and-media",
+      "target": "05-audio-sfx-transcription-and-media/dialogue-editing-adr",
+      "capability_id": "dialogue-repair-adr",
+      "distinct_role": "Reparar tomas, igualar ambientes, planificar regrabaciones y empatar la perspectiva acústica.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/audio-craft/dialogue-editing-adr"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "music-supervision-scoring",
+      "name": "Supervisión musical",
+      "category": "05-audio-sfx-transcription-and-media",
+      "target": "05-audio-sfx-transcription-and-media/music-supervision-scoring",
+      "capability_id": "music-cue-planning",
+      "distinct_role": "Diseñar el mapa de entradas musicales, las versiones de la banda sonora y las entregas de pistas.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/audio-craft/music-supervision-scoring"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
     {
       "id": "find-skills",
       "name": "Find Skills (skills.sh)",
       "category": "06-discovery-and-meta-skills",
       "target": "06-discovery-and-meta-skills/find-skills",
       "capability_id": "skill-ecosystem-discovery",
-      "distinct_role": "Discovers and evaluates emerging agent skills across skills.sh and GitHub.",
-      "source_type": "git",
-      "repo": "vercel-labs/skills",
-      "mode": "skills-filter",
-      "skill_names": ["find-skills"]
+      "distinct_role": "Buscar habilidades en skills.sh y contrastarlas con sus repositorios de origen.",
+      "sources": [
+        {
+          "repo": "vercel-labs/skills",
+          "revision": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+          "paths": [
+            "skills/find-skills"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "skillspector",
@@ -520,24 +1192,50 @@
       "category": "06-discovery-and-meta-skills",
       "target": "06-discovery-and-meta-skills/skillspector",
       "capability_id": "pre-install-skill-security-audit",
-      "distinct_role": "Official NVIDIA security scanner (71 rules, 17 categories, OSV.dev, YARA, MCP) to vet skills before installation.",
-      "source_type": "git",
-      "repo": "NVIDIA/SkillSpector",
-      "mode": "sparse",
-      "include": ["skills", "docs", "README.md", "SECURITY.md", "LICENSE", "pyproject.toml"]
+      "distinct_role": "Inspeccionar el código y los permisos de una skill externa antes de incorporarla.",
+      "sources": [
+        {
+          "repo": "NVIDIA/SkillSpector",
+          "revision": "c41a67a6e4a1832d0af964e4880f3f930863f602",
+          "paths": [
+            "skills/skill-inspector"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
-
     {
       "id": "superpowers",
-      "name": "Superpowers (15 Engineering Skills)",
+      "name": "Superpowers",
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/superpowers",
       "capability_id": "agentic-engineering-workflow",
-      "distinct_role": "Structured brainstorming, planning, TDD, systematic debugging, parallel agents, and verification-before-completion.",
-      "source_type": "git",
-      "repo": "obra/superpowers",
-      "mode": "sparse",
-      "include": ["skills", "README.md", "LICENSE"]
+      "distinct_role": "Planificar, depurar, probar y verificar cambios en el código de producción.",
+      "sources": [
+        {
+          "repo": "obra/superpowers",
+          "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+          "paths": [
+            "skills/brainstorming",
+            "skills/diagnosing-superpowers",
+            "skills/dispatching-parallel-agents",
+            "skills/executing-plans",
+            "skills/finishing-a-development-branch",
+            "skills/receiving-code-review",
+            "skills/requesting-code-review",
+            "skills/subagent-driven-development",
+            "skills/systematic-debugging",
+            "skills/test-driven-development",
+            "skills/using-git-worktrees",
+            "skills/verification-before-completion",
+            "skills/writing-plans",
+            "skills/writing-skills"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 14
     },
     {
       "id": "stop-slop",
@@ -545,10 +1243,18 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/stop-slop",
       "capability_id": "prose-anti-slop",
-      "distinct_role": "Eliminates predictable AI writing tells from scripts, voiceovers, headlines, and on-screen captions.",
-      "source_type": "git",
-      "repo": "hardikpandya/stop-slop",
-      "mode": "skills-filter"
+      "distinct_role": "Eliminar repeticiones y frases vacías de guiones, locuciones y subtítulos.",
+      "sources": [
+        {
+          "repo": "hardikpandya/stop-slop",
+          "revision": "8da1f030185bdfe8471220585162991eaeb970e9",
+          "paths": [
+            "."
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "impeccable",
@@ -556,10 +1262,18 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/impeccable",
       "capability_id": "visual-ui-craft-audit",
-      "distinct_role": "Frontend visual craft floor, anti-slop UI critique, typography hierarchy, and screenshot polish.",
-      "source_type": "git",
-      "repo": "pbakaus/impeccable",
-      "mode": "skills-filter"
+      "distinct_role": "Revisar jerarquía visual, tipografía y composición de las interfaces en pantalla.",
+      "sources": [
+        {
+          "repo": "pbakaus/impeccable",
+          "revision": "6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a",
+          "paths": [
+            ".agents/skills/impeccable"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "animation-craft",
@@ -567,21 +1281,24 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/animation-craft",
       "capability_id": "motion-physics-and-easing",
-      "distinct_role": "Spring physics, easing curves, animation vocabulary, Apple motion principles, and Emil Kowalski UI polish.",
-      "source_type": "custom"
+      "distinct_role": "Elegir curvas de movimiento y afinar resortes, gestos y transiciones.",
+      "skill_count": 5
     },
     {
       "id": "awesome-design-md",
-      "name": "Awesome Design MD (84 Brand Systems)",
+      "name": "Awesome Design MD",
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/awesome-design-md",
       "capability_id": "brand-design-systems",
-      "distinct_role": "84 tech-brand DESIGN.md visual systems (Apple, Linear, Stripe, Vercel, Raycast) for consistent video art direction.",
-      "source_type": "git",
-      "repo": "VoltAgent/awesome-design-md",
-      "mode": "sparse",
-      "include": ["design-md", "README.md", "LICENSE"],
-      "custom_overlay": true
+      "distinct_role": "Consultar sistemas de diseño por marca con un índice de estilos local.",
+      "sources": [
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "revision": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "modern-web-guidance",
@@ -589,10 +1306,18 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/modern-web-guidance",
       "capability_id": "modern-web-apis-css",
-      "distinct_role": "Current HTML/CSS/DOM/View-Transition/Canvas web platform APIs for HyperFrames and browser video scenes.",
-      "source_type": "git",
-      "repo": "GoogleChrome/modern-web-guidance",
-      "mode": "skills-filter"
+      "distinct_role": "Consultar las API de HTML, CSS y Canvas antes de componer escenas web.",
+      "sources": [
+        {
+          "repo": "GoogleChrome/modern-web-guidance",
+          "revision": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+          "paths": [
+            "skills/modern-web-guidance"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "headroom",
@@ -600,10 +1325,18 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/headroom",
       "capability_id": "llm-payload-compression",
-      "distinct_role": "In-process LLM input compression for large ffprobe JSON, logs, and transcripts without losing errors.",
-      "source_type": "git",
-      "repo": "headroomlabs-ai/headroom",
-      "mode": "skills-filter"
+      "distinct_role": "Reducir el volumen de registros y transcripciones antes de enviarlos al modelo.",
+      "sources": [
+        {
+          "repo": "headroomlabs-ai/headroom",
+          "revision": "3249bb0de80f23eec91e6c68a50ac537c7b05844",
+          "paths": [
+            "skills/headroom"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "caveman",
@@ -611,11 +1344,20 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/caveman",
       "capability_id": "output-token-compression",
-      "distinct_role": "Terse high-precision agent communication saving ~65% output tokens on long multi-scene video sessions.",
-      "source_type": "git",
-      "repo": "JuliusBrussee/caveman",
-      "mode": "sparse",
-      "include": ["skills", "README.md", "LICENSE"]
+      "distinct_role": "Resumir respuestas técnicas bajo petición expresa.",
+      "sources": [
+        {
+          "repo": "JuliusBrussee/caveman",
+          "revision": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+          "paths": [
+            "skills/caveman",
+            "skills/caveman-evidence-review",
+            "skills/caveman-review"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 3
     },
     {
       "id": "context-mode",
@@ -623,11 +1365,15 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/context-mode",
       "capability_id": "context-window-sandboxing",
-      "distinct_role": "SQLite FTS5 output sandboxing keeping verbose FFmpeg/Remotion logs out of the active LLM context window.",
-      "source_type": "git",
-      "repo": "mksglu/context-mode",
-      "mode": "sparse",
-      "include": ["skills", "README.md"]
+      "distinct_role": "Consultar por fragmentos los registros de FFmpeg y Remotion.",
+      "sources": [
+        {
+          "repo": "mksglu/context-mode",
+          "revision": "8733ce4b1bdbecb422049979792a51c7014f6b23",
+          "reference_only": true
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "claude-mem",
@@ -635,11 +1381,21 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/claude-mem",
       "capability_id": "cross-session-memory",
-      "distinct_role": "Persistent cross-session memory for recurring series, channel style guides, fonts, and brand rules.",
-      "source_type": "git",
-      "repo": "thedotmack/claude-mem",
-      "mode": "sparse",
-      "include": ["plugin/skills", "README.md"]
+      "distinct_role": "Recuperar decisiones de producción y guías de marca entre sesiones autorizadas.",
+      "sources": [
+        {
+          "repo": "thedotmack/claude-mem",
+          "revision": "2e51b0982c1a35dd88d893613eb753c6bd0b9820",
+          "paths": [
+            "plugin/skills/mem-search",
+            "plugin/skills/smart-explore",
+            "plugin/skills/timeline-report",
+            "plugin/skills/handoff"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 4
     },
     {
       "id": "watermarks-remover",
@@ -647,21 +1403,68 @@
       "category": "07-quality-tokens-memory-and-anti-slop",
       "target": "07-quality-tokens-memory-and-anti-slop/watermarks-remover",
       "capability_id": "metadata-and-text-hygiene",
-      "distinct_role": "Cleans invisible Unicode marks and residual C2PA/EXIF/XMP metadata from user-owned copy, images, audio, and MP4 exports.",
-      "source_type": "git",
-      "repo": "guillaumemeyer/watermarks-remover",
-      "mode": "sparse",
-      "include": ["skills", "README.md", "LICENSE"]
+      "distinct_role": "Revisar caracteres invisibles y metadatos en material propio con autorización, conservando la atribución exigida.",
+      "sources": [
+        {
+          "repo": "guillaumemeyer/watermarks-remover",
+          "revision": "1f8e0f807369e5a988a92ebc3aa5f0b21cfb083a",
+          "paths": [
+            "skills/clean-user-facing-text",
+            "skills/remove-ai-marks"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 2
     },
-
+    {
+      "id": "asset-continuity-management",
+      "name": "Continuidad entre planos",
+      "category": "07-quality-tokens-memory-and-anti-slop",
+      "target": "07-quality-tokens-memory-and-anti-slop/asset-continuity-management",
+      "capability_id": "shot-asset-versioning",
+      "distinct_role": "Mantener versiones aprobadas, relaciones entre recursos y continuidad visual entre secuencias.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/governance-delivery/asset-continuity-management"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "media-provenance-rights",
+      "name": "Procedencia de materiales",
+      "category": "07-quality-tokens-memory-and-anti-slop",
+      "target": "07-quality-tokens-memory-and-anti-slop/media-provenance-rights",
+      "capability_id": "media-source-clearance",
+      "distinct_role": "Documentar autoría, licencias, consentimientos, territorios y restricciones de cada recurso.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/governance-delivery/media-provenance-rights"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
     {
       "id": "technical-director-prompt",
       "name": "Technical Director Prompt Compiler",
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/technical-director-prompt",
       "capability_id": "idea-to-technical-director-spec",
-      "distinct_role": "Compiles any raw concept into a 9-section technical director brief (render budget, shaders, poses per line, camera blocking, voice, Foley, QA).",
-      "source_type": "custom"
+      "distinct_role": "Convertir una idea en una ficha de dirección con poses, cámara, voz, efectos y controles de calidad.",
+      "skill_count": 1
     },
     {
       "id": "short-form-video-script",
@@ -669,11 +1472,18 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/short-form-video-script",
       "capability_id": "short-form-watch-script",
-      "distinct_role": "WATCH framework for 15-60s vertical Reels/TikTok/Shorts with open loops, silent+audio dual tracks, and seamless loop endings.",
-      "source_type": "git",
-      "repo": "social-media-skills/skills",
-      "mode": "skills-filter",
-      "skill_names": ["short-form-video-script"]
+      "distinct_role": "Escribir un guion vertical breve con gancho, desarrollo visual y cierre en bucle.",
+      "sources": [
+        {
+          "repo": "social-media-skills/skills",
+          "revision": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+          "paths": [
+            "skills/short-form-video-script"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "viral-hooks-100",
@@ -681,10 +1491,18 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/viral-hooks-100",
       "capability_id": "viral-hook-formulas",
-      "distinct_role": "100 psychological opening hook formulas across 10 triggers generating A/B/C sub-12-word openers.",
-      "source_type": "git",
-      "repo": "rediumvex/viral-hooks-skill",
-      "mode": "skills-filter"
+      "distinct_role": "Proponer aperturas alternativas y comparar qué expectativa crea cada una.",
+      "sources": [
+        {
+          "repo": "rediumvex/viral-hooks-skill",
+          "revision": "e26b339ccf452abf43bb97df54603e4781ae0a8e",
+          "paths": [
+            "."
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "youtube-scriptwriting",
@@ -692,11 +1510,18 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/youtube-scriptwriting",
       "capability_id": "longform-youtube-script",
-      "distinct_role": "Long-form horizontal YouTube scripting (>2 min) with 0-30s cold opens, chapter re-hooks, and sustained curiosity loops.",
-      "source_type": "git",
-      "repo": "cdeistopened/skill-stack",
-      "mode": "skills-filter",
-      "skill_names": ["youtube-scriptwriting"]
+      "distinct_role": "Estructurar vídeos largos con apertura en frío y transiciones entre capítulos.",
+      "sources": [
+        {
+          "repo": "cdeistopened/skill-stack",
+          "revision": "d607d66198b250b12c8e05c6d265ddb73d871aa5",
+          "paths": [
+            ".claude/skills/youtube-scriptwriting"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "technical-video-script",
@@ -704,11 +1529,18 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/technical-video-script",
       "capability_id": "technical-devrel-script",
-      "distinct_role": "Developer-relations and technical tutorial scripting for code, software architecture, and hardware builds.",
-      "source_type": "git",
-      "repo": "samber/developer-relations-skills",
-      "mode": "skills-filter",
-      "skill_names": ["technical-video-script"]
+      "distinct_role": "Preparar demostraciones, tutoriales de código y explicaciones de arquitectura.",
+      "sources": [
+        {
+          "repo": "samber/developer-relations-skills",
+          "revision": "2b1c9c90204bf3feafff44060962861984aa8a9a",
+          "paths": [
+            "skills/technical-video-script"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "ad-and-ugc-scripts",
@@ -716,11 +1548,20 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/ad-and-ugc-scripts",
       "capability_id": "commercial-ugc-ad-scripts",
-      "distinct_role": "Commercial video ads, UGC conversion scripts, creative briefs, and paid-social hook analysis.",
-      "source_type": "git",
-      "repo": "mbfinotti/advertising-skills",
-      "mode": "skills-filter",
-      "skill_names": ["ad-hook-analyzer", "ugc-ad-scripts", "ad-creative-brief"]
+      "distinct_role": "Redactar guiones para anuncios, preparar el encargo creativo y comparar ganchos.",
+      "sources": [
+        {
+          "repo": "mbfinotti/advertising-skills",
+          "revision": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+          "paths": [
+            "skills/ad-hook-analyzer",
+            "skills/ugc-ad-scripts",
+            "skills/ad-creative-brief"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 3
     },
     {
       "id": "short-drama-storyboard",
@@ -728,11 +1569,18 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/short-drama-storyboard",
       "capability_id": "narrative-drama-storyboard",
-      "distinct_role": "Scene-by-scene storyboarding for short fiction, horror, suspense, and character-driven vertical dramas.",
-      "source_type": "git",
-      "repo": "zenstory-ai/drama-skills",
-      "mode": "skills-filter",
-      "skill_names": ["short-drama-storyboard"]
+      "distinct_role": "Planificar escenas, giros y finales en suspenso para ficción breve.",
+      "sources": [
+        {
+          "repo": "zenstory-ai/drama-skills",
+          "revision": "590755059d9d0d32c05a06effdabe6a25adc5869",
+          "paths": [
+            "skills/short-drama-storyboard"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "video-shotcraft",
@@ -740,10 +1588,18 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/video-shotcraft",
       "capability_id": "shot-composition-grammar",
-      "distinct_role": "Shot grammar, framing, camera axis continuity, and visual transitions for coded or AI video.",
-      "source_type": "git",
-      "repo": "vincentwei1021/video-shotcraft",
-      "mode": "skills-filter"
+      "distinct_role": "Diseñar el encuadre, el eje de cámara y las transiciones entre planos.",
+      "sources": [
+        {
+          "repo": "vincentwei1021/video-shotcraft",
+          "revision": "ab34074c46f78e9bce3ea8455203d5c684f136eb",
+          "paths": [
+            "."
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "cinematography",
@@ -751,11 +1607,18 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/cinematography",
       "capability_id": "lighting-lenses-cinematography",
-      "distinct_role": "Director of photography fundamentals: focal lengths, apertures, lighting schemes, and camera movement.",
-      "source_type": "git",
-      "repo": "fal-ai-community/skills",
-      "mode": "skills-filter",
-      "skill_names": ["cinematography"]
+      "distinct_role": "Elegir distancias focales, iluminación y movimientos de cámara.",
+      "sources": [
+        {
+          "repo": "fal-ai-community/skills",
+          "revision": "d002845b98ab6c19757cab9d73f5865407baa940",
+          "paths": [
+            "skills/cinematography"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
     },
     {
       "id": "youtube-thumbnail",
@@ -763,11 +1626,58 @@
       "category": "08-scriptwriting-hooks-and-storytelling",
       "target": "08-scriptwriting-hooks-and-storytelling/youtube-thumbnail",
       "capability_id": "high-ctr-thumbnail-design",
-      "distinct_role": "High-CTR thumbnail layout, figure-ground contrast, and mobile-legible cover design.",
-      "source_type": "git",
-      "repo": "charlie947/social-media-skills",
-      "mode": "skills-filter",
-      "skill_names": ["youtube-thumbnail"]
+      "distinct_role": "Diseñar miniaturas con una jerarquía legible en pantallas pequeñas.",
+      "sources": [
+        {
+          "repo": "charlie947/social-media-skills",
+          "revision": "0e2146f658ba863cf5fab6c63b106cdec17d405a",
+          "paths": [
+            "skills/youtube-thumbnail"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "skill_count": 1
+    },
+    {
+      "id": "performance-direction",
+      "name": "Dirección de actores",
+      "category": "08-scriptwriting-hooks-and-storytelling",
+      "target": "08-scriptwriting-hooks-and-storytelling/performance-direction",
+      "capability_id": "actor-performance-direction",
+      "distinct_role": "Definir objetivos, subtexto, gestos y variaciones interpretativas de cada toma.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/creative-direction/performance-direction"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
+    },
+    {
+      "id": "production-design-direction",
+      "name": "Diseño de producción",
+      "category": "08-scriptwriting-hooks-and-storytelling",
+      "target": "08-scriptwriting-hooks-and-storytelling/production-design-direction",
+      "capability_id": "set-props-wardrobe",
+      "distinct_role": "Coordinar escenografía, utilería, vestuario y paleta por lugar y época.",
+      "sources": [
+        {
+          "repo": "calesthio/generative-media-skills",
+          "revision": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+          "paths": [
+            "skills/production/creative-direction/production-design-direction"
+          ],
+          "license": "LICENSE"
+        }
+      ],
+      "review": "APPROVE",
+      "skill_count": 1
     }
   ]
 }

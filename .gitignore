@@ -1,5 +1,5 @@
-# Generated / synced upstream skills (rebuilt idempotently by scripts/setup.py)
-skills/
+# Versioned skills live in /skills. Keep local state out of Git.
+/skills/.sync-state.json
 
 # Local AI runtimes, model caches, and rendered video projects
 .venvs/

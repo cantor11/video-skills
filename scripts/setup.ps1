@@ -4,15 +4,15 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$py = Get-Command python -ErrorAction SilentlyContinue
-if (-not $py) {
-  $py = Get-Command python3 -ErrorAction SilentlyContinue
+foreach ($name in "python", "python3") {
+  $py = Get-Command $name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($py) {
+    & $py.Source -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>$null
+    if ($LASTEXITCODE -eq 0) {
+      & $py.Source (Join-Path $PSScriptRoot "setup.py") @SetupArgs
+      exit $LASTEXITCODE
+    }
+  }
 }
-if (-not $py) {
-  Write-Error "Python 3.10+ is required to run video-skills setup."
-  exit 1
-}
-
-& $py.Source (Join-Path $scriptDir "setup.py") @SetupArgs
-exit $LASTEXITCODE
+Write-Error "Python 3.10+ is required."
+exit 1

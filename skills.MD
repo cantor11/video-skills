@@ -1,195 +1,156 @@
-# MASTER SKILLS ROUTER — AI Video Creation Skills Suite (`skills.MD`)
+# Catálogo de producción de vídeo
 
-Este documento es el **indice maestro y enrutador operativo** para agentes de IA (Antigravity, Claude Code, Codex, Cursor, OpenCode, Gemini CLI) dentro de `video-skills`.
+[Inicio](README.md) · [Motores y comandos](engine.md) · [Mantenimiento](AGENTS.md)
 
-Antes de usar las skills por primera vez, ejecuta `python scripts/setup.py` (o `.\scripts\setup.ps1` / `./scripts/setup.sh`) para materializar `skills/` de forma idempotente desde `manifest/skills-manifest.json`. Para mantener o evolucionar el catalogo, sigue estrictamente [`AGENTS.md`](./AGENTS.md).
+Empieza por la tarea actual. Abre de dos a cinco guías por etapa cuando haga falta combinar especialidades. En el inventario, el nombre de cada paquete abre su guía o la carpeta que agrupa sus módulos. El manifiesto conserva las revisiones exactas de las fuentes.
 
----
+## Matriz de decisión
 
-## 1. Protocolo Operativo del Agente (Reglas Obligatorias)
-
-1. **Carga bajo demanda (Token Discipline)**: Nunca cargues todos los `SKILL.md` a la vez. Lee esta tabla primero, selecciona solo las **2 a 5 skills exactas** requeridas para la fase actual y lee unicamente esos archivos.
-2. **Pre-produccion y Direccion antes de animar**:
-   - Ante una idea cruda: compila primero un brief tecnico (`08.../technical-director-prompt`) o guion de alta retencion (`08.../short-form-video-script` + `08.../viral-hooks-100` para vertical; `08.../youtube-scriptwriting` o `08.../technical-video-script` para formato largo/tecnico) y limpia el texto con `07.../stop-slop`.
-   - Inspecciona todo media existente con `ffprobe` antes de cortar, transcodificar o componer.
-3. **Bucle Deliver-and-Verify (Prohibido entregar a ciegas)**:
-   - Verifica visualmente fotogramas clave (`npx remotion still`, contact sheets en `02.../iart-motion-skills/_core/tools/verify/`) y revisa el MP4 final con `03.../video-qa-and-review`.
-   - Audita niveles de audio, sincronia de subtitulos/SFX y LUFS (`-14` YouTube / `-16` Social) antes de dar por cerrado el export.
-4. **Higiene Anti-Slop obligatoria**:
-   - Guiones, hooks y captions: `07.../stop-slop`.
-   - UI, tipografia y composicion visual: `07.../impeccable` + `02.../motionmaxxing`.
-   - Curvas de movimiento y fisica: `07.../animation-craft`.
-5. **Proteccion de contexto y seguridad**:
-   - Logs extensos (>20 lineas): usa `07.../context-mode` o `07.../headroom`.
-   - Sesiones largas multi-escena: usa `07.../caveman` y `07.../claude-mem`.
-   - Antes de instalar cualquier skill externa nueva: auditala con `06.../skillspector`.
-
----
-
-## 2. Matriz de Decision Rapida (Objetivo -> Skills a Cargar)
-
-| Objetivo | Skill Principal | Skills de Apoyo |
+| Objetivo | Empieza por | Complementa con |
 |---|---|---|
-| **Idea cruda -> Especificacion tecnica de direccion (3D, shaders, poses, camara, luz, voz)** | `08.../technical-director-prompt` + `08.../video-shotcraft` + `08.../cinematography` | `08.../short-drama-storyboard`, `07.../stop-slop` |
-| **Idea cruda -> Guion vertical viral (Reels, TikTok, Shorts)** | `08.../short-form-video-script` + `08.../viral-hooks-100` | `08.../ad-and-ugc-scripts`, `07.../stop-slop` |
-| **Guion largo YouTube o tutorial tecnico + Thumbnail alto CTR** | `08.../youtube-scriptwriting` + `08.../technical-video-script` + `08.../youtube-thumbnail` | `08.../viral-hooks-100`, `07.../stop-slop` |
-| **Produccion end-to-end multi-etapa (documental, explainer, montaje)** | `01.../openmontage` | `08.../short-form-video-script`, `05.../openverse-sfx`, `05.../earshot` |
-| **Motion graphics en HTML/CSS/GSAP o plano secuencia continuo (99 estilos)** | `01.../hyperframes` + `02.../onetake` + `02.../lemo-opuscar` | `02.../motionmaxxing`, `04.../gsap-skills`, `07.../impeccable` |
-| **Video programatico en React/TS (Remotion, Stitch UI, datos, captions)** | `01.../remotion-official` + `01.../stitch-remotion` + `01.../remotion-video-toolkit` | `05.../real-sfx`, `07.../animation-craft` |
-| **Editorial Motion Graphics / Estilo Vox / Paper Collage / Documental** | `02.../editorial-motion-graphics` | `02.../iart-motion-skills`, `05.../openverse-core-reference`, `02.../motionmaxxing` |
-| **Motion graphics especializados (Ads, Charts, Maps, Lower Thirds, TikTok, WebGL)** | `02.../iart-motion-skills` + `02.../barty-motion-graphics` | `04.../manim-skills`, `07.../animation-craft` |
-| **Talking-head crudo -> Reel editado / Corte automatico de silencios + Export NLE** | `03.../ghost-editor` + `03.../auto-editor` | `05.../faster-whisper`, `03.../ffmpeg-skill-kajisho5`, `03.../color-grading-finishing` |
-| **Video largo / Podcast -> Shorts verticales** | `03.../claude-shorts` | `05.../yt-dlp`, `05.../faster-whisper`, `01.../remotion-official` |
-| **Edicion directa con FFmpeg y Color Grading / Finishing** | `03.../ffmpeg-skill-kajisho5` + `03.../ffmpeg-core-reference` + `03.../color-grading-finishing` | `05.../real-sfx` |
-| **Ingenieria inversa de cualquier video de referencia (`VIDEO.md` + remake)** | `03.../rea-video` | `01.../hyperframes`, `05.../yt-dlp`, `05.../faster-whisper` |
-| **QA multimodal post-render (ver, escuchar y criticar MP4 final)** | `03.../video-qa-and-review` | `05.../earshot`, `07.../impeccable` |
-| **Escenas 3D (Three.js, Blender) y animacion matematica (Manim)** | `04.../threejs-core-reference` + `04.../threejs-skills-cloudai` + `04.../blender-skills` + `04.../manim-skills` | `02.../iart-motion-skills`, `04.../playwright-cli` |
-| **Clonar movimiento de camara/objeto por difusion local GPU** | `01.../motionclone` | `03.../ffmpeg-core-reference` |
-| **Capturar demos de software, web apps o generar overlays RGBA en Python** | `04.../recordly` + `04.../playwright-cli` + `04.../pillow-imaging` | `07.../impeccable`, `08.../youtube-thumbnail` |
-| **Voz actuada local GPU, clonacion vocal, SFX, Foley y mezcla al frame** | `05.../qwen3-tts` + `05.../omnivoice` + `05.../real-sfx` + `05.../earshot` + `05.../sound-design-foley` | `05.../openverse-sfx`, `05.../faster-whisper` |
-| **Descubrir y auditar seguridad de nuevas skills antes de instalar** | `06.../find-skills` + `06.../skillspector` | `01.../awesome-claude-video-skills`, `07.../superpowers` |
+| Convertir una idea en un plan de rodaje | technical-director-prompt, video-shotcraft | cinematography, production-design-direction, performance-direction |
+| Preparar un reel o anuncio | short-form-video-script, viral-hooks-100 | ad-and-ugc-scripts, stop-slop |
+| Hacer un tutorial de YouTube | technical-video-script, youtube-scriptwriting | youtube-thumbnail, recordly |
+| Producir una serie o documental | openmontage, asset-continuity-management | media-provenance-rights, openverse-core-reference |
+| Animar una interfaz | remotion-official, stitch-remotion | remotion-video-toolkit, animation-craft |
+| Animar HTML en plano secuencia | hyperframes, onetake | gsap-skills, motionmaxxing, lemo-opuscar |
+| Diseñar gráficos editoriales o al ritmo de la música | editorial-motion-graphics, iart-motion-skills | audio-reactive-video-composition, barty-motion-graphics |
+| Construir una escena o personaje | blender-skills, threejs-skills-cloudai | threejs-core-reference, 2d-character-rig-animation, manim-skills |
+| Integrar imágenes reales y efectos | neural-reality-capture, virtual-production-icvfx | vfx-compositing, color-grading-finishing |
+| Revisar un flujo generativo | comfyui-media-workflows | motionclone, asset-continuity-management |
+| Editar una entrevista o un pódcast | ghost-editor, auto-editor | claude-shorts, faster-whisper, ffmpeg-core-reference |
+| Analizar material de referencia autorizado | rea-video, video-qa-and-review | yt-dlp, ffmpeg-skill-kajisho5 |
+| Reparar voz o preparar un doblaje | dialogue-editing-adr, localization-dubbing-production | qwen3-tts, omnivoice, captions-media-accessibility |
+| Preparar música, efectos y mezcla | music-supervision-scoring, sound-design-foley | real-sfx, earshot, audio-mixing-mastering |
+| Validar una entrega | video-qa-and-review, media-qc-delivery | captions-media-accessibility, media-provenance-rights |
+| Buscar y revisar nuevas guías | find-skills, skillspector | awesome-claude-video-skills |
 
----
+## Flujos de trabajo
 
-## 3. Catalogo Maestro Deduplicado (1 Capacidad Unica por Paquete)
+1. **Cortometraje**. Cierra guion y storyboard con `short-drama-storyboard`. Usa `production-design-direction` y `performance-direction` para definir decorados, vestuario y actuaciones. Registra continuidad antes de producir los planos. Revisa composición, color y sonido sobre el montaje.
+2. **Pieza editorial**. Define el estilo, elige Remotion o HyperFrames y construye un fragmento representativo. Revisa tipografía y movimiento con `impeccable` y `animation-craft`. Integra los efectos, exporta y reproduce el resultado.
+3. **Vídeo multilingüe**. Transcribe la versión cerrada, adapta las frases, graba las voces autorizadas y revisa la sincronía por idioma. Genera subtítulos a partir del audio correspondiente y verifica el paquete de entrega.
+4. **Referencia a montaje**. Analiza una referencia autorizada con `rea-video`, documenta el ritmo y los planos y diseña una pieza propia. Comprueba los derechos de los recursos y compara el resultado con el guion técnico.
+5. **Animación generativa**. Inspecciona el grafo de ComfyUI, registra modelos y versiones, renderiza una muestra y valida continuidad. Compón el plano con VFX y coteja la entrega con sus sumas de verificación.
 
-### 01. Motores de Video y Orquestacion (`skills/01-video-engines-and-orchestration/`)
+## Inventario
 
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **OpenMontage** | `end-to-end-video-orchestrator` | `OpenMontageInc/OpenMontage` | `skills/01-video-engines-and-orchestration/openmontage/SKILL.md` | Producciones completas multi-etapa (12 pipelines YAML, rutas zero-key, notas de produccion). |
-| **HyperFrames** | `html-gsap-deterministic-engine` | `heygen-com/hyperframes` | `skills/01-video-engines-and-orchestration/hyperframes/skills/*/SKILL.md` | Motor HTML/CSS/SVG/GSAP determinista (`seek(t)`) con 9 skills (incluye `reverse-any-video` y `style-sampling`). |
-| **Remotion Official Skills** | `remotion-react-engine` | `remotion-dev/skills` | `skills/01-video-engines-and-orchestration/remotion-official/skills/*/SKILL.md` | Base oficial React/TypeScript a MP4 (captions, render, markup, multimedia, elements, studio). |
-| **Stitch to Remotion** | `ui-design-to-remotion` | `google-labs-code/stitch-skills` | `skills/01-video-engines-and-orchestration/stitch-remotion/remotion/SKILL.md` | Convertir pantallas UI / proyectos Stitch en videos walkthrough animados en Remotion. |
-| **Remotion Video Toolkit** | `remotion-effects-transitions` | `shreefentsar/remotion-video-toolkit` | `skills/01-video-engines-and-orchestration/remotion-video-toolkit/SKILL.md` | Recetas de VFX, compositing y transiciones avanzadas dentro de Remotion. |
-| **MotionClone** | `generative-motion-cloning` | `LPengYang/MotionClone` | `skills/01-video-engines-and-orchestration/motionclone/SKILL.md` | Transferencia generativa de movimiento de camara/objeto desde video referencia con GPU CUDA. |
-| **Awesome Claude Video Skills** | `curated-video-skills-index` | `zhuyansen/awesome-claude-video-skills` | `skills/01-video-engines-and-orchestration/awesome-claude-video-skills/SKILL.md` | Indice local auditado (`SAFE`) y benchmarks de 560+ repositorios de skills de video. |
+Los dictámenes corresponden a las 16 incorporaciones de esta revisión. Consulta el [alcance de la revisión](engine.md) antes de ejecutar herramientas. La etiqueta «guía propia» indica que la implementación externa queda en su fuente original.
 
----
 
-### 02. Motion Graphics y Editorial (`skills/02-motion-graphics-and-editorial/`)
+### 01 · Motores y orquestación
 
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **Editorial Motion Graphics** | `editorial-vox-motion` | `charlie947/motion-graphics-skills`, `Liamrjohnston/remotion-motion-graphics-skill`, `Cele-san/vox-style-animation` | `skills/02-motion-graphics-and-editorial/editorial-motion-graphics/*/skills/*/SKILL.md` | Estetica editorial ("printed, not lit"), estilo Vox, recortes de articulos, terminales y briefs de launch films. |
-| **iArt Motion Skills (18 Packs + Verify)** | `modular-motion-library` | `iart-ai/motion-skills` + 18 packs `iart-ai/*` | `skills/02-motion-graphics-and-editorial/iart-motion-skills/*/skills/*/SKILL.md` | Biblioteca modular (ads, b-roll, charts, maps, kinetic type, lower thirds, TikTok, WebGL) + scripts `verify/` (`contact-sheet.sh`, `probe-mp4.sh`). |
-| **Barty Motion Graphics** | `talking-head-broll-motion` | `Barty-Bart/motion-graphics` | `skills/02-motion-graphics-and-editorial/barty-motion-graphics/skills/*/SKILL.md` | B-roll animado sobre talking-head, separacion de sujetos y 3 niveles de energia para explainers. |
-| **MotionMaxxing** | `motion-anti-slop-polish` | `Tejashmakwana/motionmaxxing` | `skills/02-motion-graphics-and-editorial/motionmaxxing/SKILL.md` | Direccion de arte y pulido para transformar motion graphics con aspecto AI slop en piezas de estudio. |
-| **OneTake** | `continuous-camera-motion` | `feitangyuan/onetake` | `skills/02-motion-graphics-and-editorial/onetake/SKILL.md` | Peliculas de motion graphics en plano secuencia continuo sin cortes bruscos tipo diapositiva. |
-| **Lemo-Opuscar (99 Film Styles)** | `coded-film-styles-catalog` | `lemomo-ai/lemo-opuscar` | `skills/02-motion-graphics-and-editorial/lemo-opuscar/*/SKILL.md` | Seleccion de 99 estilos cinematograficos ejecutables en codigo (paletas, tipografia, camara, ritmo). |
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [OpenMontage](skills/01-video-engines-and-orchestration/openmontage/SKILL.md) | `end-to-end-video-orchestrator` | 1 | Organizar el guion, la búsqueda de recursos y el montaje de producciones por etapas. | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage/tree/cdf36a075870201b164c1d865c00dbf7243c9ac0) (guía propia) |
+| [HyperFrames](skills/01-video-engines-and-orchestration/hyperframes/) | `html-gsap-deterministic-engine` | 9 | Componer HTML, CSS, SVG y GSAP con una línea de tiempo reproducible y exportar con HyperFrames. | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/e632441f460f36461756c177456c9fe513f0783e) |
+| [Remotion (guía de estudio)](skills/01-video-engines-and-orchestration/remotion-official/SKILL.md) | `remotion-react-engine` | 1 | Preparar secuencias React, subtítulos y renders locales con Remotion. Incluye una guía de estudio y acceso a la fuente oficial. | [remotion-dev/skills](https://github.com/remotion-dev/skills/tree/2d814248b8204fd4ee081ec67a8d334f020a3b88) (guía propia) |
+| [Stitch to Remotion (Google Labs)](skills/01-video-engines-and-orchestration/stitch-remotion/SKILL.md) | `ui-design-to-remotion` | 1 | Convertir pantallas y proyectos de Stitch en recorridos animados con Remotion. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902) |
+| [Remotion Video Toolkit](skills/01-video-engines-and-orchestration/remotion-video-toolkit/SKILL.md) | `remotion-effects-transitions` | 1 | Calcular solapes, máscaras y transiciones entre escenas de Remotion. | [shreefentsar/remotion-video-toolkit](https://github.com/shreefentsar/remotion-video-toolkit/tree/81a412e7872f21f4989e4c07f48cc5b494c294a9) (guía propia) |
+| [MotionClone](skills/01-video-engines-and-orchestration/motionclone/SKILL.md) | `generative-motion-cloning` | 1 | Transferir el movimiento de una cámara u objeto a una secuencia generada en GPU. | [LPengYang/MotionClone](https://github.com/LPengYang/MotionClone/tree/8b3d937f005a90c2950c2ec96332fa5c34190c70) (guía propia) |
+| [Awesome Claude Video Skills](skills/01-video-engines-and-orchestration/awesome-claude-video-skills/SKILL.md) | `curated-video-skills-index` | 1 | Comparar proyectos de vídeo por categoría y consultar las pruebas del índice externo. | [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills/tree/6ba18e924a9a53afe04e1bf4e3a717500d5b0ede) |
+| [ComfyUI](skills/01-video-engines-and-orchestration/comfyui-media-workflows/SKILL.md) | `comfyui-graph-preflight` | 1 | Inspeccionar el grafo, las clases de nodos y las dependencias de modelos antes de ejecutar un flujo local. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
 
----
+### 02 · Gráficos en movimiento y edición editorial
 
-### 03. Edicion de Video, FFmpeg, Color y QA (`skills/03-video-editing-and-shorts/`)
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [Editorial Motion Graphics Suite](skills/02-motion-graphics-and-editorial/editorial-motion-graphics/) | `editorial-vox-motion` | 20 | Animar recortes de prensa, titulares, citas y terminales con una estética editorial. | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills/tree/229022ebca76972e119e36ada23a1648d51665ab), [Liamrjohnston/remotion-motion-graphics-skill](https://github.com/Liamrjohnston/remotion-motion-graphics-skill/tree/b860c7921f2220b9e2a84e815ba0ae7b10858f08), [Cele-san/vox-style-animation](https://github.com/Cele-san/vox-style-animation/tree/598760469edb55686208310652767a61d09f9793) |
+| [iArt Motion Skills (Core + 18 Specialized Packs)](skills/02-motion-graphics-and-editorial/iart-motion-skills/) | `modular-motion-library` | 53 | Animar mapas, datos, rótulos, ilustraciones y anuncios. Revisar el resultado con las utilidades de verificación. | [iart-ai · fuentes](manifest/skills-manifest.json) |
+| [Barty Motion Graphics](skills/02-motion-graphics-and-editorial/barty-motion-graphics/) | `talking-head-broll-motion` | 6 | Separar sujetos e integrar planos de apoyo animados en vídeos a cámara. | [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics/tree/3d83d987d658601d8a1269eb691622bdcd427335) |
+| [MotionMaxxing](skills/02-motion-graphics-and-editorial/motionmaxxing/SKILL.md) | `motion-anti-slop-polish` | 1 | Afinar la dirección de arte, el ritmo, la composición y la mezcla de una pieza animada. | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing/tree/8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c) |
+| [OneTake](skills/02-motion-graphics-and-editorial/onetake/SKILL.md) | `continuous-camera-motion` | 1 | Conectar escenas en un plano secuencia con una trayectoria continua de cámara. | [feitangyuan/onetake](https://github.com/feitangyuan/onetake/tree/10ca725efa17697e31fd48394df0921b18509d97) (guía propia) |
+| [Lemo-Opuscar](skills/02-motion-graphics-and-editorial/lemo-opuscar/SKILL.md) | `coded-film-styles-catalog` | 1 | Elegir una dirección de arte con pruebas de estilo y consultar el índice externo de referencias. | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532) (guía propia) |
+| [Animación reactiva al audio](skills/02-motion-graphics-and-editorial/audio-reactive-video-composition/SKILL.md) | `audio-feature-driven-motion` | 1 | Vincular bandas, pulsos y envolventes a parámetros visuales con muestreo estable por fotograma. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
 
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **FFmpeg Skill (kajisho5)** | `ffmpeg-local-editor` | `kajisho5/ffmpeg-skill` | `skills/03-video-editing-and-shorts/ffmpeg-skill-kajisho5/SKILL.md` | Editor local estructurado con 42 herramientas tipadas de FFmpeg y servidor MCP (cortes, captions, reframe, loudness). |
-| **FFmpeg Core Reference** | `ffmpeg-filtergraph-reference` | Studio reference (`FFmpeg/FFmpeg`) | `skills/03-video-editing-and-shorts/ffmpeg-core-reference/SKILL.md` | Recetas CLI de bajo nivel: `filter_complex`, ProRes 4444 alpha, sidechain ducking, `loudnorm` y contact sheets. |
-| **Ghost Editor** | `talking-head-auto-editor` | `kurbaitaev/ghost-editor` | `skills/03-video-editing-and-shorts/ghost-editor/SKILL.md` | Transformar grabaciones crudas hablando a camara en Reels terminados con 19 estilos y perfiles `taste.json`. |
-| **Auto-Editor Suite** | `silence-cut-nle-export` | `wyattblue/auto-editor` | `skills/03-video-editing-and-shorts/auto-editor/*/SKILL.md` | Eliminacion automatica de silencios/pausas muertas, transiciones y exportacion XML a Premiere/DaVinci/FCP. |
-| **Claude Shorts** | `longform-to-shorts-clipper` | `agricidaniel/claude-shorts` | `skills/03-video-editing-and-shorts/claude-shorts/SKILL.md` | Extraccion de clips verticales virales desde videos largos/podcasts con puntuacion IA y seguimiento de cursor. |
-| **Rea-Video** | `video-reverse-engineering` | `JuneYaooo/rea-video` | `skills/03-video-editing-and-shorts/rea-video/skills/rea-video/SKILL.md` | Ingenieria inversa toma por toma de cualquier video a `VIDEO.md` + `report.html` (real vs AI vs codigo + plan de remake). |
-| **Video QA & Review Suite** | `multimodal-video-qa` | `coreyhaines31/makerskills` (`watch-video`), `ncklrs/startup-os-skills` (`remotion-video-reviewer`) | `skills/03-video-editing-and-shorts/video-qa-and-review/*/*/SKILL.md` | Auditoria multimodal obligatoria post-render sobre MP4 y composiciones Remotion antes de entregar. |
-| **Color Grading & Finishing** | `color-grading-finishing` | `calesthio/generative-media-skills` | `skills/03-video-editing-and-shorts/color-grading-finishing/color-grading-finishing/SKILL.md` | Correccion de color, LUTs, balance tonal, grano filmico y acabado cinematografico final. |
+### 03 · Montaje, subtítulos, color y entrega
 
----
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [FFmpeg Skill (kajisho5)](skills/03-video-editing-and-shorts/ffmpeg-skill-kajisho5/SKILL.md) | `ffmpeg-local-editor` | 1 | Pedir cortes, transiciones, ajuste de encuadre y conversión de formatos a la CLI ffmpeg-skill. | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/0fb5316d31e568f06b5c96856d1f892d503e3449) |
+| [FFmpeg Core Reference](skills/03-video-editing-and-shorts/ffmpeg-core-reference/SKILL.md) | `ffmpeg-filtergraph-reference` | 1 | Construir filtros, componer con transparencia, medir sonoridad y generar hojas de contacto con FFmpeg. | Estudio |
+| [Ghost Editor](skills/03-video-editing-and-shorts/ghost-editor/SKILL.md) | `talking-head-auto-editor` | 1 | Seleccionar tomas, recortar pausas y reencuadrar una intervención a cámara para un reel vertical. | [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor/tree/daff16f62155f4d21877700dcc69c5b0bfb5a48f) (guía propia) |
+| [Auto-Editor Suite](skills/03-video-editing-and-shorts/auto-editor/) | `silence-cut-nle-export` | 3 | Transcribir y exportar cortes y transiciones a editores como Premiere, DaVinci o Final Cut. | [wyattblue/auto-editor](https://github.com/wyattblue/auto-editor/tree/5473abee04c3531df751cb6b9c37820baf803171) |
+| [Claude Shorts](skills/03-video-editing-and-shorts/claude-shorts/SKILL.md) | `longform-to-shorts-clipper` | 1 | Localizar fragmentos de un pódcast o vídeo largo y adaptarlos a formato vertical. | [agricidaniel/claude-shorts](https://github.com/agricidaniel/claude-shorts/tree/a369fad9d84287edbb8fa3ab515f268e770f683b) |
+| [Rea-Video (VIDEO.md Reverse Engineering)](skills/03-video-editing-and-shorts/rea-video/SKILL.md) | `video-reverse-engineering` | 1 | Desglosar una referencia autorizada plano por plano y documentarla en `VIDEO.md`. | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video/tree/ca688a72c921df6c8f0a9bcf2b6016641b468df3) |
+| [Video QA & Review Suite](skills/03-video-editing-and-shorts/video-qa-and-review/) | `multimodal-video-qa` | 2 | Comparar el montaje con el guion técnico y localizar problemas de imagen, ritmo y sonido. | [coreyhaines31/makerskills](https://github.com/coreyhaines31/makerskills/tree/d1ca17e61d017b2c68570e7b5261546efcda88d2), [ncklrs/startup-os-skills](https://github.com/ncklrs/startup-os-skills/tree/916259640e86c4cdb64e69a2aee35e78a638a487) (guía propia) |
+| [Color Grading & Finishing](skills/03-video-editing-and-shorts/color-grading-finishing/SKILL.md) | `color-grading-finishing` | 1 | Ajustar el balance tonal y el color, aplicar LUT y revisar el acabado de imagen. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) |
+| [Composición VFX](skills/03-video-editing-and-shorts/vfx-compositing/SKILL.md) | `live-action-vfx-compositing` | 1 | Integrar capas, máscaras y fondos con seguimiento de cámara, bordes y grano coherentes. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Control de entrega](skills/03-video-editing-and-shorts/media-qc-delivery/SKILL.md) | `delivery-package-integrity` | 1 | Verificar los archivos entregables, sus sumas SHA-256 y las variantes por destino. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Subtítulos accesibles](skills/03-video-editing-and-shorts/captions-media-accessibility/SKILL.md) | `accessible-timed-text` | 1 | Revisar SRT y WebVTT, identificar hablantes y sonidos, y comprobar solapes y velocidad de lectura. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
 
-### 04. 3D, Animacion Web, Manim y Captura (`skills/04-3d-web-animation-and-capture/`)
+### 04 · Animación, 3D y captura
 
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **GSAP Official Skills** | `gsap-timeline-animation` | `greensock/gsap-skills` | `skills/04-3d-web-animation-and-capture/gsap-skills/skills/*/SKILL.md` | Timelines GSAP, plugins, ScrollTrigger, React y optimizacion dentro de HyperFrames o HTML/SVG/Canvas. |
-| **Three.js Video Determinism** | `threejs-video-determinism` | Studio reference (`mrdoob/three.js`) | `skills/04-3d-web-animation-and-capture/threejs-core-reference/SKILL.md` | Reglas de determinismo de cuadro (`seek(t)`, PRNG con semilla, sRGB/tone mapping, disposal GPU) para video 3D. |
-| **Three.js Modular Skills** | `threejs-r3f-engineering` | `cloudai-x/threejs-skills` | `skills/04-3d-web-animation-and-capture/threejs-skills-cloudai/skills/*/SKILL.md` | 13 skills modulares de Three.js y React Three Fiber (geometria, materiales, shaders, luces, postproceso). |
-| **Blender 3D Suite** | `blender-3d-pipeline` | `roble3/cc-blender-skill` | `skills/04-3d-web-animation-and-capture/blender-skills/*/SKILL.md` | Modelado, materiales, animacion y exportacion GLB/FBX en Blender via Python (`bpy`). |
-| **Manim CE & Composer** | `manim-math-animation` | `adithya-s-k/manim_skill` | `skills/04-3d-web-animation-and-capture/manim-skills/*/SKILL.md` | Animaciones matematicas, algoritmos y diagramas tecnicos estilo 3Blue1Brown en Manim CE. |
-| **Playwright CLI** | `browser-capture-automation` | `microsoft/playwright-cli` | `skills/04-3d-web-animation-and-capture/playwright-cli/playwright-cli/SKILL.md` | Captura determinista headless de web apps, frames HTML/WebGL y verificacion visual. |
-| **Pillow Video Imaging** | `python-2d-overlay-imaging` | Studio reference (`python-pillow/Pillow`) | `skills/04-3d-web-animation-and-capture/pillow-imaging/SKILL.md` | Lower thirds RGBA, miniaturas, compositing alfa, super-sampling LANCZOS y pipe `rawvideo` a FFmpeg. |
-| **Recordly** | `screen-demo-recording` | `webadderallorg/Recordly` | `skills/04-3d-web-animation-and-capture/recordly/SKILL.md` | Grabacion de pantalla y demos de producto con zooms automaticos y suavizado de cursor. |
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [GSAP Official Skills](skills/04-3d-web-animation-and-capture/gsap-skills/) | `gsap-timeline-animation` | 8 | Construir y optimizar líneas de tiempo en GSAP con SVG, Canvas y React. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760) |
+| [Three.js Video Determinism Reference](skills/04-3d-web-animation-and-capture/threejs-core-reference/SKILL.md) | `threejs-video-determinism` | 1 | Reproducir el mismo cuadro en Three.js mediante un reloj controlado, semillas y gestión de recursos de GPU. | Estudio |
+| [Three.js Modular Skills (CloudAI-X)](skills/04-3d-web-animation-and-capture/threejs-skills-cloudai/) | `threejs-r3f-engineering` | 18 | Aplicar materiales, iluminación, física, sombreadores y posprocesado con Three.js y React Three Fiber. | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6) |
+| [Blender 3D Suite](skills/04-3d-web-animation-and-capture/blender-skills/) | `blender-3d-pipeline` | 4 | Modelar, aplicar materiales, animar y exportar GLB o FBX en Blender. | [roble3/cc-blender-skill](https://github.com/roble3/cc-blender-skill/tree/a2634b588e80265e796aa53f8ab178d75105c2af) |
+| [Manim CE & Composer](skills/04-3d-web-animation-and-capture/manim-skills/) | `manim-math-animation` | 2 | Animar fórmulas, algoritmos y diagramas técnicos en Manim Community. | [adithya-s-k/manim_skill](https://github.com/adithya-s-k/manim_skill/tree/cef045011722d285692e3381d12d4d637da56e18) |
+| [Playwright CLI](skills/04-3d-web-animation-and-capture/playwright-cli/SKILL.md) | `browser-capture-automation` | 1 | Capturar una aplicación web, recorrer sus estados y verificar el resultado visual. | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/e21cc1fbaaff0f57dedc4e1a07f174978f729403) |
+| [Pillow Video Imaging](skills/04-3d-web-animation-and-capture/pillow-imaging/SKILL.md) | `python-2d-overlay-imaging` | 1 | Generar rótulos RGBA, miniaturas y capas transparentes con Pillow para FFmpeg. | Estudio |
+| [Recordly](skills/04-3d-web-animation-and-capture/recordly/SKILL.md) | `screen-demo-recording` | 1 | Grabar una demostración con acercamientos automáticos y suavizado de cursor. | [webadderallorg/Recordly](https://github.com/webadderallorg/Recordly/tree/58d2c41f4d81f92faafc3941391da384d2bd9f9d) (guía propia) |
+| [Rig de personajes 2D](skills/04-3d-web-animation-and-capture/2d-character-rig-animation/SKILL.md) | `puppet-rig-animation` | 1 | Preparar articulaciones, pivotes, deformaciones y poses para animación de marionetas. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Captura de escenas reales](skills/04-3d-web-animation-and-capture/neural-reality-capture/SKILL.md) | `real-scene-reconstruction` | 1 | Planificar cobertura, calibración y reconstrucción por fotogrametría, NeRF o Gaussian splatting. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Producción virtual](skills/04-3d-web-animation-and-capture/virtual-production-icvfx/SKILL.md) | `in-camera-virtual-production` | 1 | Preparar tracking de cámara, sincronización y pruebas de rodaje en escenarios LED. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
 
----
+### 05 · Audio, voz y recursos
 
-### 05. Audio, Voz Local GPU, SFX y Media Libre (`skills/05-audio-sfx-transcription-and-media/`)
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [yt-dlp Media Ingestion](skills/05-audio-sfx-transcription-and-media/yt-dlp/SKILL.md) | `media-url-ingestion` | 1 | Descargar fuentes autorizadas, audio, subtítulos o segmentos por tiempo. | [lwmxiaobei/yt-dlp-skill](https://github.com/lwmxiaobei/yt-dlp-skill/tree/7ea92082e15ea19dc3f82e7fa24e155ebe4f44d3) (guía propia) |
+| [Faster-Whisper Transcription](skills/05-audio-sfx-transcription-and-media/faster-whisper/SKILL.md) | `local-word-level-transcription` | 1 | Transcribir localmente y obtener marcas por palabra y detección de actividad vocal. | [theplasmak/faster-whisper](https://github.com/theplasmak/faster-whisper/tree/1c8d6a682c56813a540640babe49d9b270ea708c) (guía propia) |
+| [Qwen3-TTS (Local GPU Acted Voice)](skills/05-audio-sfx-transcription-and-media/qwen3-tts/SKILL.md) | `local-gpu-acted-tts` | 1 | Dirigir una narración expresiva con instrucciones de interpretación y síntesis local. | Estudio |
+| [OmniVoice (Zero-Shot Voice Cloning)](skills/05-audio-sfx-transcription-and-media/omnivoice/SKILL.md) | `local-gpu-voice-cloning` | 1 | Crear una voz de referencia autorizada y comprobar pronunciación y continuidad. | [k2-fsa/OmniVoice](https://github.com/k2-fsa/OmniVoice/tree/e3c7218c3b4ed7271d712a47f88085bda802bada) (guía propia) |
+| [Earshot (Procedural SFX & Audio QA)](skills/05-audio-sfx-transcription-and-media/earshot/SKILL.md) | `procedural-sfx-and-audio-audit` | 1 | Sintetizar efectos por código y revisar picos, sonoridad y sincronía. | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot/tree/613c86743cc912c1dbbbf7a8c54ac472184b5b05) |
+| [Real SFX (Frame-Synced Ducking)](skills/05-audio-sfx-transcription-and-media/real-sfx/SKILL.md) | `frame-synced-sfx-ducking` | 1 | Sincronizar grabaciones propias al cuadro y atenuar efectos bajo la voz. | [Clipwing/skills](https://github.com/Clipwing/skills/tree/edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e) (guía propia) |
+| [Sound Design & Foley Architecture](skills/05-audio-sfx-transcription-and-media/sound-design-foley/SKILL.md) | `cinematic-sound-design` | 1 | Diseñar ambientes, perspectiva y capas de sonido para una escena. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) |
+| [Openverse SFX & CC Audio](skills/05-audio-sfx-transcription-and-media/openverse-sfx/SKILL.md) | `cc-audio-sfx-search` | 1 | Buscar efectos y música con licencia abierta, sincronizar pulsos y registrar créditos. | [Varnan-Tech/opendirectory](https://github.com/Varnan-Tech/opendirectory/tree/caac7cda5621e289591e4e74b400e66ac72ad25b) |
+| [Openverse Editorial Image API Reference](skills/05-audio-sfx-transcription-and-media/openverse-core-reference/SKILL.md) | `cc-editorial-image-search` | 1 | Consultar Openverse para encontrar fotografías, texturas e ilustraciones y verificar su licencia. | Estudio |
+| [Localización y doblaje](skills/05-audio-sfx-transcription-and-media/localization-dubbing-production/SKILL.md) | `multilingual-dubbing` | 1 | Adaptar diálogos a otra región con glosario, duración por frase, consentimiento y control de sincronía. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Mezcla y masterización](skills/05-audio-sfx-transcription-and-media/audio-mixing-mastering/SKILL.md) | `multitrack-audio-mastering` | 1 | Mezclar pistas por buses, medir LUFS y pico real, y validar los másteres por destino. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `CAUTION` |
+| [Edición de diálogo y ADR](skills/05-audio-sfx-transcription-and-media/dialogue-editing-adr/SKILL.md) | `dialogue-repair-adr` | 1 | Reparar tomas, igualar ambientes, planificar regrabaciones y empatar la perspectiva acústica. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Supervisión musical](skills/05-audio-sfx-transcription-and-media/music-supervision-scoring/SKILL.md) | `music-cue-planning` | 1 | Diseñar el mapa de entradas musicales, las versiones de la banda sonora y las entregas de pistas. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
 
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **yt-dlp Media Ingestion** | `media-url-ingestion` | `lwmxiaobei/yt-dlp-skill` + hub | `skills/05-audio-sfx-transcription-and-media/yt-dlp/SKILL.md` | Descarga de referencias, pistas WAV, subtitulos SRT y segmentos por rango desde YouTube y 1000+ sitios. |
-| **Faster-Whisper** | `local-word-level-transcription` | `theplasmak/faster-whisper` + hub | `skills/05-audio-sfx-transcription-and-media/faster-whisper/SKILL.md` | Transcripcion local 4x mas rapida (CTranslate2) con `word_timestamps=True` y Silero VAD para captions exactos. |
-| **Qwen3-TTS (GPU Acted Voice)** | `local-gpu-acted-tts` | Studio skill (`QwenLM/Qwen3-TTS`) | `skills/05-audio-sfx-transcription-and-media/qwen3-tts/SKILL.md` | **Motor por defecto para voz expresiva en espanol/ingles** sin tono robotico (`Qwen3-TTS-12Hz-1.7B-VoiceDesign` local CUDA en toma continua). |
-| **OmniVoice (Voice Cloning)** | `local-gpu-voice-cloning` | `k2-fsa/OmniVoice` + hub | `skills/05-audio-sfx-transcription-and-media/omnivoice/SKILL.md` | Clonacion de voz zero-shot en 600+ idiomas a 40x tiempo real en GPU local a partir de un clip de 3-10 s. |
-| **Earshot** | `procedural-sfx-and-audio-audit` | `Leonxlnx/earshot` | `skills/05-audio-sfx-transcription-and-media/earshot/skills/*/SKILL.md` | Sintesis procedural de SFX/foley por codigo en CPU local y auditoria acustica (LUFS, picos, sincronia). |
-| **Real SFX** | `frame-synced-sfx-ducking` | `Clipwing/skills` | `skills/05-audio-sfx-transcription-and-media/real-sfx/skills/*/SKILL.md` | Deteccion de cues visuales, 78 sonidos CC0 integrados, sincronia al cuadro, ducking bajo voz y puente a After Effects. |
-| **Sound Design & Foley** | `cinematic-sound-design` | `calesthio/generative-media-skills` | `skills/05-audio-sfx-transcription-and-media/sound-design-foley/sound-design-foley/SKILL.md` | Arquitectura de capas sonoras cinematograficas (room tone, foley diegetico, perspectiva espacial, risers y mezcla). |
-| **Openverse SFX** | `cc-audio-sfx-search` | `Varnan-Tech/opendirectory` | `skills/05-audio-sfx-transcription-and-media/openverse-sfx/openverse-sfx/SKILL.md` | Busqueda sin API key de SFX/musica Creative Commons, beat-matching (`librosa`), -16 LUFS y `credits.txt`. |
-| **Openverse Image API** | `cc-editorial-image-search` | Studio reference (`WordPress/openverse`) | `skills/05-audio-sfx-transcription-and-media/openverse-core-reference/SKILL.md` | Consulta REST directa de fotografias, texturas e ilustraciones editoriales CC0/CC-BY con licencia verificada. |
+### 06 · Descubrimiento y seguridad
 
----
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [Find Skills (skills.sh)](skills/06-discovery-and-meta-skills/find-skills/SKILL.md) | `skill-ecosystem-discovery` | 1 | Buscar habilidades en skills.sh y contrastarlas con sus repositorios de origen. | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/cf40f6eb937e8ec9212250622e95d59b276f6802) |
+| [NVIDIA SkillSpector (skill-inspector)](skills/06-discovery-and-meta-skills/skillspector/SKILL.md) | `pre-install-skill-security-audit` | 1 | Inspeccionar el código y los permisos de una skill externa antes de incorporarla. | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector/tree/c41a67a6e4a1832d0af964e4880f3f930863f602) |
 
-### 06. Descubrimiento y Seguridad de Skills (`skills/06-discovery-and-meta-skills/`)
+### 07 · Calidad, continuidad y contexto
 
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **Find Skills** | `skill-ecosystem-discovery` | `vercel-labs/skills` | `skills/06-discovery-and-meta-skills/find-skills/find-skills/SKILL.md` | Descubrir nuevas skills en `skills.sh` y GitHub cuando existe una brecha real de capacidad. |
-| **NVIDIA SkillSpector** | `pre-install-skill-security-audit` | `NVIDIA/SkillSpector` | `skills/06-discovery-and-meta-skills/skillspector/skills/skill-inspector/SKILL.md` | **Obligatorio antes de instalar** cualquier skill externa: 71 reglas en 17 categorias (prompt injection, exfiltracion, OSV.dev, YARA, MCP) + veredicto `APPROVE`/`CAUTION`/`REJECT`. |
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [Superpowers](skills/07-quality-tokens-memory-and-anti-slop/superpowers/) | `agentic-engineering-workflow` | 14 | Planificar, depurar, probar y verificar cambios en el código de producción. | [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) |
+| [Stop-Slop](skills/07-quality-tokens-memory-and-anti-slop/stop-slop/SKILL.md) | `prose-anti-slop` | 1 | Eliminar repeticiones y frases vacías de guiones, locuciones y subtítulos. | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop/tree/8da1f030185bdfe8471220585162991eaeb970e9) |
+| [Impeccable](skills/07-quality-tokens-memory-and-anti-slop/impeccable/SKILL.md) | `visual-ui-craft-audit` | 1 | Revisar jerarquía visual, tipografía y composición de las interfaces en pantalla. | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a) |
+| [Animation Craft Suite (5 Skills)](skills/07-quality-tokens-memory-and-anti-slop/animation-craft/) | `motion-physics-and-easing` | 5 | Elegir curvas de movimiento y afinar resortes, gestos y transiciones. | Estudio |
+| [Awesome Design MD](skills/07-quality-tokens-memory-and-anti-slop/awesome-design-md/SKILL.md) | `brand-design-systems` | 1 | Consultar sistemas de diseño por marca con un índice de estilos local. | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475) |
+| [Modern Web Guidance (Google Chrome)](skills/07-quality-tokens-memory-and-anti-slop/modern-web-guidance/SKILL.md) | `modern-web-apis-css` | 1 | Consultar las API de HTML, CSS y Canvas antes de componer escenas web. | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/f86bda736bdb4cf7391e097b74adb0c2c8b700d0) |
+| [Headroom](skills/07-quality-tokens-memory-and-anti-slop/headroom/SKILL.md) | `llm-payload-compression` | 1 | Reducir el volumen de registros y transcripciones antes de enviarlos al modelo. | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom/tree/3249bb0de80f23eec91e6c68a50ac537c7b05844) |
+| [Caveman](skills/07-quality-tokens-memory-and-anti-slop/caveman/) | `output-token-compression` | 3 | Resumir respuestas técnicas bajo petición expresa. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7) |
+| [Context-Mode](skills/07-quality-tokens-memory-and-anti-slop/context-mode/SKILL.md) | `context-window-sandboxing` | 1 | Consultar por fragmentos los registros de FFmpeg y Remotion. | [mksglu/context-mode](https://github.com/mksglu/context-mode/tree/8733ce4b1bdbecb422049979792a51c7014f6b23) (guía propia) |
+| [Claude-Mem](skills/07-quality-tokens-memory-and-anti-slop/claude-mem/) | `cross-session-memory` | 4 | Recuperar decisiones de producción y guías de marca entre sesiones autorizadas. | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820) |
+| [Watermarks Remover (AI Metadata Hygiene)](skills/07-quality-tokens-memory-and-anti-slop/watermarks-remover/) | `metadata-and-text-hygiene` | 2 | Revisar caracteres invisibles y metadatos en material propio con autorización, conservando la atribución exigida. | [guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover/tree/1f8e0f807369e5a988a92ebc3aa5f0b21cfb083a) |
+| [Continuidad entre planos](skills/07-quality-tokens-memory-and-anti-slop/asset-continuity-management/SKILL.md) | `shot-asset-versioning` | 1 | Mantener versiones aprobadas, relaciones entre recursos y continuidad visual entre secuencias. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Procedencia de materiales](skills/07-quality-tokens-memory-and-anti-slop/media-provenance-rights/SKILL.md) | `media-source-clearance` | 1 | Documentar autoría, licencias, consentimientos, territorios y restricciones de cada recurso. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
 
----
+### 08 · Guion y dirección
 
-### 07. Calidad, Tokens, Memoria y Anti-Slop (`skills/07-quality-tokens-memory-and-anti-slop/`)
-
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **Superpowers (15 skills)** | `agentic-engineering-workflow` | `obra/superpowers` | `skills/07-quality-tokens-memory-and-anti-slop/superpowers/skills/*/SKILL.md` | Brainstorming, planes atomicos, TDD, depuracion sistematica, subagentes paralelos y verificacion con evidencia. |
-| **Stop-Slop** | `prose-anti-slop` | `hardikpandya/stop-slop` | `skills/07-quality-tokens-memory-and-anti-slop/stop-slop/SKILL.md` | Eliminar patrones y muletillas de escritura IA en guiones, locuciones, titulos y subtitulos. |
-| **Impeccable** | `visual-ui-craft-audit` | `pbakaus/impeccable` | `skills/07-quality-tokens-memory-and-anti-slop/impeccable/*/SKILL.md` | Auditoria visual anti-slop (`craft-floor`), jerarquia tipografica y pulido de UI/tarjetas en video. |
-| **Animation Craft (5 skills)** | `motion-physics-and-easing` | Studio curated pack | `skills/07-quality-tokens-memory-and-anti-slop/animation-craft/*/SKILL.md` | Fisica de resortes, vocabulario de motion, curvas de easing y micro-pulido estilo Apple/Emil Kowalski. |
-| **Awesome Design MD** | `brand-design-systems` | `VoltAgent/awesome-design-md` | `skills/07-quality-tokens-memory-and-anti-slop/awesome-design-md/SKILL.md` | 84 sistemas visuales `DESIGN.md` (Apple, Linear, Stripe, Vercel, Raycast) para direccion artistica consistente. |
-| **Modern Web Guidance** | `modern-web-apis-css` | `GoogleChrome/modern-web-guidance` | `skills/07-quality-tokens-memory-and-anti-slop/modern-web-guidance/modern-web-guidance/SKILL.md` | APIs modernas de HTML/CSS/Canvas/View Transitions antes de maquetar escenas web/HyperFrames. |
-| **Headroom** | `llm-payload-compression` | `headroomlabs-ai/headroom` | `skills/07-quality-tokens-memory-and-anti-slop/headroom/headroom/SKILL.md` | Comprimir JSON de `ffprobe`, logs pesados y transcripciones antes de enviarlos al LLM sin perder errores. |
-| **Caveman** | `output-token-compression` | `JuliusBrussee/caveman` | `skills/07-quality-tokens-memory-and-anti-slop/caveman/skills/*/SKILL.md` | Ahorro de ~65% de tokens de salida en sesiones largas o iteraciones multi-escena. |
-| **Context-Mode** | `context-window-sandboxing` | `mksglu/context-mode` | `skills/07-quality-tokens-memory-and-anti-slop/context-mode/skills/*/SKILL.md` | Sandbox SQLite FTS5 para mantener logs extensos de FFmpeg/Remotion fuera del contexto activo. |
-| **Claude-Mem** | `cross-session-memory` | `thedotmack/claude-mem` | `skills/07-quality-tokens-memory-and-anti-slop/claude-mem/plugin/skills/*/SKILL.md` | Memoria persistente entre sesiones para series recurrentes, guias de marca, fuentes y decisiones de pipeline. |
-| **Watermarks Remover** | `metadata-and-text-hygiene` | `guillaumemeyer/watermarks-remover` | `skills/07-quality-tokens-memory-and-anti-slop/watermarks-remover/skills/*/SKILL.md` | Limpieza de Unicode invisible y metadatos residuales C2PA/EXIF/XMP en archivos propios antes de publicar. |
-
----
-
-### 08. Guion, Direccion Cinematografica, Hooks y Storyboard (`skills/08-scriptwriting-hooks-and-storytelling/`)
-
-| Paquete | Capacidad Unica (`capability_id`) | Origen | Ruta Local | Cuando usar |
-|---|---|---|---|---|
-| **Technical Director Prompt** | `idea-to-technical-director-spec` | Studio skill | `skills/08-scriptwriting-hooks-and-storytelling/technical-director-prompt/SKILL.md` | Compila cualquier idea cruda en un brief tecnico de 9 secciones (render, shaders, poses por frase, camara, voz, Foley, QA). |
-| **Short-Form Video Script (WATCH)** | `short-form-watch-script` | `social-media-skills/skills` | `skills/08-scriptwriting-hooks-and-storytelling/short-form-video-script/short-form-video-script/SKILL.md` | Metodo WATCH para Reels/TikTok/Shorts (15-60 s): gancho 0-3 s, open loops, doble pista muda+audio y cierre en loop. |
-| **Viral Hooks 100** | `viral-hook-formulas` | `rediumvex/viral-hooks-skill` | `skills/08-scriptwriting-hooks-and-storytelling/viral-hooks-100/SKILL.md` | 100 formulas psicologicas de apertura en 10 disparadores para generar 3 opciones A/B/C (<12 palabras). |
-| **YouTube Scriptwriting** | `longform-youtube-script` | `cdeistopened/skill-stack` | `skills/08-scriptwriting-hooks-and-storytelling/youtube-scriptwriting/youtube-scriptwriting/SKILL.md` | Guionizacion horizontal larga (>2 min) con apertura en frio 0-30 s, re-hooks de capitulo y retencion sostenida. |
-| **Technical Video Script** | `technical-devrel-script` | `samber/developer-relations-skills` | `skills/08-scriptwriting-hooks-and-storytelling/technical-video-script/technical-video-script/SKILL.md` | Guiones para demos tecnicas, tutoriales de codigo, hardware/setups y arquitectura sin relleno ni perdida de rigor. |
-| **Ad & UGC Scripts Suite** | `commercial-ugc-ad-scripts` | `mbfinotti/advertising-skills` | `skills/08-scriptwriting-hooks-and-storytelling/ad-and-ugc-scripts/*/SKILL.md` | Guiones UGC de alta conversion, briefs creativos y analisis de hooks para anuncios verticales. |
-| **Short Drama Storyboard** | `narrative-drama-storyboard` | `zenstory-ai/drama-skills` | `skills/08-scriptwriting-hooks-and-storytelling/short-drama-storyboard/short-drama-storyboard/SKILL.md` | Storyboard escena por escena para terror corto, suspenso y ficcion narrativa con giros y cliffhangers. |
-| **Video Shotcraft** | `shot-composition-grammar` | `vincentwei1021/video-shotcraft` | `skills/08-scriptwriting-hooks-and-storytelling/video-shotcraft/SKILL.md` | Gramatica de planos, ejes de camara, transiciones y composicion cinematografica para video en codigo o IA. |
-| **Cinematography** | `lighting-lenses-cinematography` | `fal-ai-community/skills` | `skills/08-scriptwriting-hooks-and-storytelling/cinematography/cinematography/SKILL.md` | Direccion de fotografia: distancias focales, esquemas de iluminacion dramatica y movimientos de camara. |
-| **YouTube Thumbnail** | `high-ctr-thumbnail-design` | `charlie947/social-media-skills` | `skills/08-scriptwriting-hooks-and-storytelling/youtube-thumbnail/youtube-thumbnail/SKILL.md` | Composicion y jerarquia visual de portadas/miniaturas de alto CTR legibles en movil. |
-
----
-
-## 4. Pipelines Recomendados
-
-### Pipeline 0 — Pre-Produccion Universal (Idea Cruda -> Guion + Direccion Tecnica)
-1. `08.../viral-hooks-100` -> 3 ganchos A/B/C (<12 palabras).
-2. `08.../short-form-video-script` (vertical) o `08.../youtube-scriptwriting` / `08.../technical-video-script` (largo/tecnico) + `07.../stop-slop`.
-3. `08.../technical-director-prompt` + `08.../video-shotcraft` + `08.../cinematography` -> `DIRECTOR_SPEC.md` con presupuesto tecnico, tabla de tomas/poses, iluminacion y cue sheet Foley.
-
-### Pipeline A — 3D Estilizado / Narrativa / Terror en Remotion + Three.js + Voz Local GPU
-1. **Pipeline 0** + `08.../short-drama-storyboard`.
-2. `05.../qwen3-tts` (toma continua en GPU local para consistencia de hablante) + `05.../faster-whisper` (alineacion por palabra) + `05.../sound-design-foley` / `05.../earshot`.
-3. `04.../threejs-core-reference` + `04.../threejs-skills-cloudai` (o `04.../blender-skills`) + `01.../remotion-official`.
-4. Render de stills QA + MP4 final -> inspeccion multimodal con `03.../video-qa-and-review`.
-
-### Pipeline B — Editorial / Explainer / Launch Film (HTML/GSAP o Remotion)
-1. **Pipeline 0** + `02.../lemo-opuscar` o `07.../awesome-design-md` para fijar direccion visual.
-2. `01.../hyperframes` + `04.../gsap-skills` + `02.../onetake` (o `02.../editorial-motion-graphics` + `01.../stitch-remotion`).
-3. `02.../motionmaxxing` + `07.../impeccable` + `07.../animation-craft`.
-4. `05.../real-sfx` + `05.../openverse-sfx` + `03.../color-grading-finishing` + `03.../video-qa-and-review`.
-
-### Pipeline C — Ingenieria Inversa y Remake de un Video de Referencia
-1. `05.../yt-dlp` (si viene de URL) -> `03.../rea-video` (genera `VIDEO.md` + `report.html` + plan de remake).
-2. Reconstruir escenas por codigo (`01.../remotion-official` o `01.../hyperframes`) o edicion (`03.../ffmpeg-skill-kajisho5` + `03.../auto-editor`).
-3. Verificacion final con `03.../video-qa-and-review` + higiene `07.../watermarks-remover`.
+| Paquete | Capacidad | Guías | Cuándo usarlo | Fuente |
+|---|---|---:|---|---|
+| [Technical Director Prompt Compiler](skills/08-scriptwriting-hooks-and-storytelling/technical-director-prompt/SKILL.md) | `idea-to-technical-director-spec` | 1 | Convertir una idea en una ficha de dirección con poses, cámara, voz, efectos y controles de calidad. | Estudio |
+| [Short-Form Video Script (WATCH)](skills/08-scriptwriting-hooks-and-storytelling/short-form-video-script/SKILL.md) | `short-form-watch-script` | 1 | Escribir un guion vertical breve con gancho, desarrollo visual y cierre en bucle. | [social-media-skills/skills](https://github.com/social-media-skills/skills/tree/f28cef2b7067ec64e79c9d85421c022c06659e03) |
+| [Viral Hooks 100](skills/08-scriptwriting-hooks-and-storytelling/viral-hooks-100/SKILL.md) | `viral-hook-formulas` | 1 | Proponer aperturas alternativas y comparar qué expectativa crea cada una. | [rediumvex/viral-hooks-skill](https://github.com/rediumvex/viral-hooks-skill/tree/e26b339ccf452abf43bb97df54603e4781ae0a8e) |
+| [YouTube Scriptwriting (Long-Form)](skills/08-scriptwriting-hooks-and-storytelling/youtube-scriptwriting/SKILL.md) | `longform-youtube-script` | 1 | Estructurar vídeos largos con apertura en frío y transiciones entre capítulos. | [cdeistopened/skill-stack](https://github.com/cdeistopened/skill-stack/tree/d607d66198b250b12c8e05c6d265ddb73d871aa5) |
+| [Technical Video Script](skills/08-scriptwriting-hooks-and-storytelling/technical-video-script/SKILL.md) | `technical-devrel-script` | 1 | Preparar demostraciones, tutoriales de código y explicaciones de arquitectura. | [samber/developer-relations-skills](https://github.com/samber/developer-relations-skills/tree/2b1c9c90204bf3feafff44060962861984aa8a9a) |
+| [Ad & UGC Scripts Suite](skills/08-scriptwriting-hooks-and-storytelling/ad-and-ugc-scripts/) | `commercial-ugc-ad-scripts` | 3 | Redactar guiones para anuncios, preparar el encargo creativo y comparar ganchos. | [mbfinotti/advertising-skills](https://github.com/mbfinotti/advertising-skills/tree/ab1eb51a249978c9b7bd24b3d589c713a6198fd3) |
+| [Short Drama Storyboard](skills/08-scriptwriting-hooks-and-storytelling/short-drama-storyboard/SKILL.md) | `narrative-drama-storyboard` | 1 | Planificar escenas, giros y finales en suspenso para ficción breve. | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/tree/590755059d9d0d32c05a06effdabe6a25adc5869) |
+| [Video Shotcraft](skills/08-scriptwriting-hooks-and-storytelling/video-shotcraft/SKILL.md) | `shot-composition-grammar` | 1 | Diseñar el encuadre, el eje de cámara y las transiciones entre planos. | [vincentwei1021/video-shotcraft](https://github.com/vincentwei1021/video-shotcraft/tree/ab34074c46f78e9bce3ea8455203d5c684f136eb) |
+| [Cinematography](skills/08-scriptwriting-hooks-and-storytelling/cinematography/SKILL.md) | `lighting-lenses-cinematography` | 1 | Elegir distancias focales, iluminación y movimientos de cámara. | [fal-ai-community/skills](https://github.com/fal-ai-community/skills/tree/d002845b98ab6c19757cab9d73f5865407baa940) |
+| [YouTube Thumbnail](skills/08-scriptwriting-hooks-and-storytelling/youtube-thumbnail/SKILL.md) | `high-ctr-thumbnail-design` | 1 | Diseñar miniaturas con una jerarquía legible en pantallas pequeñas. | [charlie947/social-media-skills](https://github.com/charlie947/social-media-skills/tree/0e2146f658ba863cf5fab6c63b106cdec17d405a) |
+| [Dirección de actores](skills/08-scriptwriting-hooks-and-storytelling/performance-direction/SKILL.md) | `actor-performance-direction` | 1 | Definir objetivos, subtexto, gestos y variaciones interpretativas de cada toma. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
+| [Diseño de producción](skills/08-scriptwriting-hooks-and-storytelling/production-design-direction/SKILL.md) | `set-props-wardrobe` | 1 | Coordinar escenografía, utilería, vestuario y paleta por lugar y época. | [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills/tree/8c85352d5d75d4dcbe58480bd138e37b9742bab1) · `APPROVE` |
