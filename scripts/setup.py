@@ -63,8 +63,9 @@ def main():
                 raise ValueError("\n".join(errors))
         if args.sources:
             for entry in entries:
-                for src in entry.get("sources", []):
-                    print(f"{entry['id']} https://github.com/{src['repo']}/tree/{src['revision']}")
+                revisions = dict.fromkeys((s["repo"], s["revision"]) for s in entry.get("sources", []))
+                for repo, revision in revisions:
+                    print(f"{entry['id']} https://github.com/{repo}/tree/{revision}")
         print(f"CHECK OK | Packages: {len(entries)} | SKILL.md: {count} | {target}")
         return 0
     except (ValueError, OSError, KeyError, TypeError) as exc:

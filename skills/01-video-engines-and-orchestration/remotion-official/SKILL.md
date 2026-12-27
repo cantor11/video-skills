@@ -16,6 +16,6 @@ npx --no-install remotion render Pieza out/pieza.mp4
 ffprobe -v error -show_streams -show_format -of json out/pieza.mp4
 ```
 
-Repite el still en las entradas y salidas de cada corte. Revisa el último cuadro válido (duración menos uno), la mezcla y la duración de la exportación. Para consultar las especialidades oficiales, abre el directorio `skills/` en la revisión enlazada.
+Repite el still en las entradas y salidas de cada corte. Revisa el último cuadro válido (duración menos uno), la mezcla y la duración de la exportación. Consulta el [selector de tareas](remotion-best-practices/SKILL.md) para elegir entre las especialidades del paquete.
 
 [Proyecto de referencia y herramientas opcionales](https://github.com/remotion-dev/skills/tree/2d814248b8204fd4ee081ec67a8d334f020a3b88). Esta guía de estudio se puede consultar sin instalar el proyecto externo.

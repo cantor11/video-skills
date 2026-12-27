@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -160,9 +161,13 @@ def main():
     parser.add_argument("--skills-dir", type=Path, default=LIBRARY)
     parser.add_argument("--manifest-only", action="store_true")
     parser.add_argument("--tracked", action="store_true", help="Compare public files against the Git index")
+    parser.add_argument("--portable", action="store_true",
+                        help="Require all guides in Git and no unstaged catalog changes")
     args = parser.parse_args()
+    if args.portable:
+        args.tracked = True
     if args.tracked and (args.manifest_only or args.skills_dir.resolve() != LIBRARY):
-        parser.error("--tracked requires the full repository library")
+        parser.error("--tracked and --portable require the full repository library")
     try:
         data = load_manifest()
         entries = data["entries"]
@@ -176,10 +181,20 @@ def main():
                 outputs = catalog.documents(data, args.skills_dir, ROOT, groups)
                 for path in catalog.stale_files(outputs):
                     errors.append(f"Stale index: {path}. Run python scripts/catalog.py --write")
-                print(f"Local only: {len(groups['.local'])}")
+                local = len(groups[".local"])
+                print(f"Local only: {local}")
+                if args.portable and local:
+                    errors.append(f"{local} local-only guides would be absent from a clone")
             if args.tracked:
                 errors.extend(catalog.check_tracking(ROOT, LIBRARY))
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+            if args.portable:
+                # A valid working copy may differ from what the next commit will ship.
+                paths = ["skills", "manifest", "scripts", ".gitignore", *DOCS]
+                changed = subprocess.check_output(
+                    ["git", "diff", "--name-only", "-z", "--", *paths], cwd=ROOT
+                )
+                errors.extend(f"Unstaged: {p}" for p in changed.decode().split("\0") if p)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         print(f"[FAIL] {exc}")
         return 1
     caps = len({e["capability_id"] for e in entries})

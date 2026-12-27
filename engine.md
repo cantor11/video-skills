@@ -38,8 +38,33 @@ python skills/05-audio-sfx-transcription-and-media/audio-mixing-mastering/script
 La carpeta contiene instrucciones y recursos seleccionados. Las aplicaciones, extensiones, modelos, tipografías, bibliotecas de sonido y medios de demostración se obtienen aparte. Los ejemplos que dependen de la instalación completa de un proveedor se ejecutan en ese entorno. Usa `python scripts/setup.py --only ID --sources` para localizar la revisión. Revisa dependencias y permisos antes de ejecutar código externo.
 
 - **Guías locales con referencia externa**. OpenMontage, MotionClone, Remotion y su toolkit, OneTake, Lemo-Opuscar, Ghost Editor, Recordly, yt-dlp, Faster-Whisper, OmniVoice, Real SFX, Context Mode y la revisión de composiciones Remotion. Para los estilos de OneTake y Lemo-Opuscar consulta las restricciones de uso de sus originales.
-- **Adaptaciones**. HyperFrames omite el envío automático de eventos en los auxiliares incluidos. MotionMaxxing consulta la variable explícita de ElevenLabs y omite el generador externo. Las herramientas del sistema pueden tener preferencias de telemetría propias. Ghost Editor se limita a la edición. Claude Shorts conserva las guías y utilidades de corte. El renderizador completo se distribuye aparte.
+- **Adaptaciones**. HyperFrames omite el envío automático de eventos en los auxiliares incluidos. MotionMaxxing consulta la variable explícita de ElevenLabs y omite el generador externo. Las herramientas del sistema pueden tener preferencias de telemetría propias. La guía principal de Ghost Editor cubre montaje local. El módulo Zernio separa la previsualización de la publicación. Claude Shorts conserva las guías y utilidades de corte. El renderizador completo se distribuye aparte.
 - **Acceso a datos**. Las guías de análisis multimodal, memoria, transcripción, voz y recursos en línea pueden describir servicios externos. Obtén permiso antes de transferir material, usar cuentas o generar cargos. Conserva licencias, consentimiento de voz y atribuciones.
+
+## Cobertura del clon
+
+El catálogo integra los 90 módulos que antes quedaban solo en la instalación local. Cada uno conserva su nombre y enlaza la revisión de referencia. Se compararon los nombres y textos con las fuentes, se revisaron los permisos y se inspeccionaron estáticamente los recursos seleccionados siguiendo Skill Inspector, sin ejecutar los instaladores ni la CLI de SkillSpector. Los doce paquetes llevan `CAUTION` y un límite específico en `review_note`.
+
+| Paquete | Guías integradas | Alcance y dependencias |
+|---|---:|---|
+| remotion-official | 14 | Guías de estudio para React y Remotion con ejemplos y enlace a las fuentes de la versión 4.0.550. |
+| hyperframes | 1 | `agent-wrapped` monta una retrospectiva con datos agregados aportados por el titular. |
+| ffmpeg-skill-kajisho5 | 17 | Procedimientos de desarrollo del propio proyecto. Se conserva la revisión histórica que contiene los módulos de `.claude/skills`. |
+| ghost-editor | 1 | `zernio-publish` incluye una preparación local en Python con ffprobe. Comprueba el destino del archivo de previsualización. Solo el envío necesita Zernio. |
+| playwright-cli | 1 | `dev` documenta cómo mantener la CLI en su repositorio fuente. |
+| earshot | 1 | `real-sound` incluye scripts, plantillas y referencias. Requiere el entorno de audio de Earshot, Python, FFmpeg y Node para el multiplexado. |
+| real-sfx | 1 | `hyperframes-to-after-effects` explica cómo reconstruir capas. La automatización opcional requiere la herramienta externa y After Effects. |
+| modern-web-guidance | 1 | Guía y referencias de extensiones de Chrome. Prueba los permisos en un perfil separado. |
+| superpowers | 1 | `using-superpowers` elige la metodología en función de la tarea. |
+| caveman | 19 | Comunicación, desarrollo y medición. Los informes de uso real dependen de los contadores del anfitrión. |
+| context-mode | 3 | Diagnóstico, estadísticas y actualización con el servidor MCP de Context Mode. |
+| claude-mem | 30 | Memoria, informes y mantenimiento del complemento. Instala el proveedor aparte si necesitas sus consultas. El historial y la configuración permanecen en el equipo. |
+
+De las 90 guías, 61 son selecciones de terceros con ajustes de alcance y atribución. Las otras 29 son versiones de estudio con el mismo nombre. Las 14 de Remotion y la de Clipwing enlazan los originales porque la revisión consultada no incluye una licencia de redistribución clara para esas guías. Las 14 restantes sustituyen flujos con telemetría, lectura de datos, configuración persistente, publicación o instrucciones globales. Las adaptaciones conservan el objetivo y pueden usar pasos manuales en lugar de las automatizaciones del proveedor.
+
+Los 14 módulos adaptados por alcance son `agent-wrapped`, `using-superpowers`, `caveman-compress`, `caveman-setup`, `2026`, `agent-cost-report`, `ccs-align`, `learn-codebase`, `mode-creator`, `owner-goals`, `request-progress`, `screenpipe`, `version-bump`, `wowerpoint`.
+
+Para consultar los auxiliares originales abre el enlace al final de la guía. Si necesitas la implementación del proveedor, trabaja en un directorio externo con la revisión indicada. Evita instalar otra copia en el catálogo. Los ejemplos de mantenimiento se aplican al proyecto de origen. El clonado y la auditoría no ejecutan código de estos módulos.
 
 ## Revisión de las 16 incorporaciones
 
@@ -61,4 +86,4 @@ Los doce paquetes incluyen 62 guías. El [catálogo](skills.MD) enlaza los módu
 | Cortos 3D | `threejs-awesome-graphics` y `blender-short-film-pipeline` cubren cámara, iluminación y control de poses. Consulta [PS1/PS2](styles/ps1-low-poly-horror.md) cuando corresponda. |
 | Guion y montaje | `screenwriting-comedy-drama`, `procedural-short-film-directing` y `retention-audit` conectan los cambios de escena con el arco narrativo y la retención. |
 
-Los comandos de cada fuente que dependan de medios o programas ausentes requieren su entorno original. Consulta `python scripts/setup.py --only ID --sources`. Las guías privadas y sus dependencias no viajan en una exportación pública.
+Los comandos de cada fuente que dependan de medios o programas ausentes requieren su entorno original. Consulta `python scripts/setup.py --only ID --sources`. La exportación incluye todas las guías versionadas del paquete seleccionado.

@@ -69,10 +69,15 @@ def documents(data, library, root, groups):
             guides = groups[e["target"]]
             target = guides[0][1] if len(guides) == 1 else e["target"] + "/"
             labels = []
+            sources = {}
             for src in e.get("sources", []):
-                repo = src["repo"]
-                label = f"[{repo}](https://github.com/{repo}/tree/{src['revision']})"
-                if src.get("reference_only"):
+                key = (src["repo"], src["revision"])
+                sources.setdefault(key, set()).add(bool(src.get("reference_only")))
+            for (repo, revision), kinds in sources.items():
+                label = f"[{repo}](https://github.com/{repo}/tree/{revision})"
+                if len(kinds) > 1:
+                    label += " (guía propia y selección)"
+                elif True in kinds:
                     label += " (guía propia)"
                 labels.append(label)
             source = ", ".join(labels) or "Estudio"

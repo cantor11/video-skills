@@ -19,9 +19,9 @@
 
 - Antes de buscar fuera, ejecuta `python scripts/catalog.py --find TEXTO`. Busca también por función para evitar duplicados con otros nombres. La guía [PS1/PS2](styles/ps1-low-poly-horror.md) es una referencia de estilo.
 - Usa Find Skills para localizar candidatos. Revisa los archivos en una carpeta temporal fuera del proyecto. Coloca cada selección aprobada directamente en `skills/<categoría>/<id>/`. No instales en la raíz, en un segundo árbol de agente ni en carpetas globales. Distingue los módulos de un mismo paquete con nombres de guía únicos.
-- Conserva las instalaciones privadas en `skills/.local/<categoría>/<paquete>/`. No las añadas a Git ni publiques sus nombres o rutas. Si se autoriza una versión pública, vuelve a obtener la fuente revisada y preserva cualquier personalización antes de resolver coincidencias.
+- Toda guía nueva pertenece al catálogo versionado por defecto. Solo si se solicita una excepción privada, conserva esa instalación en `skills/.local/<categoría>/<paquete>/`. No las añadas a Git ni publiques sus nombres o rutas. Si se autoriza una versión pública, vuelve a obtener la fuente revisada y preserva cualquier personalización antes de resolver coincidencias.
 - Ejecuta `python scripts/catalog.py --write`. Este comando regenera únicamente los bloques marcados de README y skills.MD, el total y el índice privado. Si hay discrepancias, revisa primero las guías, licencias y el manifiesto. No borres archivos para hacer pasar un recuento. Repite el comando y exige `Updated: 0`.
-- Ejecuta `python scripts/audit.py --tracked` después de preparar los cambios. Comprueba que cada guía pública y sus recursos estén en el índice de Git, que las guías privadas sigan ignoradas y que un clon nuevo funcione sin ellas.
+- Después de preparar los cambios ejecuta `python scripts/audit.py --portable`. Incluye la comprobación de `--tracked` y falla si quedan guías en `.local` o cambios del catálogo sin preparar. Revisa cada discrepancia, conserva las personalizaciones y comprueba el inventario en un clon limpio. No fuerces la inclusión de rutas ignoradas. Para una biblioteca deliberadamente privada usa `--tracked` e informa de las exclusiones.
 
 ## Verificación y Git
 
