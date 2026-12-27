@@ -28,4 +28,13 @@ node HF2AE verify PROYECTO --out SALIDA --frames 8
 
 Compara con una capa en modo Diferencia y revisa fuentes, máscaras y sincronía. Abre el AEP en otra carpeta con sus medios reunidos. Entrega una lista de las capas editables, las rasterizadas y los recursos que el receptor debe instalar.
 
-[Fuente y recursos de Clipwing/skills](https://github.com/Clipwing/skills/tree/edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e/skills/hyperframes-to-after-effects)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill hyperframes-to-after-effects --install
+python scripts/setup.py originals --skill hyperframes-to-after-effects --path
+```
+
+[Fuente y recursos de Clipwing/skills](https://github.com/Clipwing/skills/tree/edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e/skills/hyperframes-to-after-effects). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

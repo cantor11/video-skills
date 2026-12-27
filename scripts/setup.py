@@ -37,7 +37,11 @@ def export_files(entries, target, check):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["originals"]:
+        import adapted
+        return adapted.main(sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     epilog="Optional upstream tools: setup.py originals --help")
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--only", help="Package id")
     select.add_argument("--category", help="Category prefix, for example 03")
@@ -64,6 +68,9 @@ def main():
         if args.sources:
             for entry in entries:
                 revisions = dict.fromkeys((s["repo"], s["revision"]) for s in entry.get("sources", []))
+                optional = data["runtime"]["sources"].get(entry["id"])
+                if optional:
+                    revisions[entry["sources"][0]["repo"], optional["revision"]] = None
                 for repo, revision in revisions:
                     print(f"{entry['id']} https://github.com/{repo}/tree/{revision}")
         print(f"CHECK OK | Packages: {len(entries)} | SKILL.md: {count} | {target}")

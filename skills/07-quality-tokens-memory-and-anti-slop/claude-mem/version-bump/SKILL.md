@@ -12,4 +12,15 @@ Localiza la versión anterior en los manifiestos de paquete, plugin, marketplace
 
 Antes de publicar comprueba la autorización sobre la rama, la etiqueta y el registro. Si la etiqueta ya existe coteja el commit y detente ante diferencias. Usa el flujo de release del proyecto una sola vez y confirma en el registro versión y procedencia antes de actualizar el canal promovido. Informa de cualquier fallo sin mover etiquetas.
 
-[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820/plugin/skills/version-bump)
+Para generar un resumen local desde el JSON de versiones de GitHub usa [el generador corregido](scripts/changelog.py) con Python y el archivo como argumento. El auxiliar original generate_changelog.js contiene saltos de línea inválidos en cadenas. En una publicación real usa el comando de mantenimiento del repositorio fuente.
+
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill version-bump --install
+python scripts/setup.py originals --skill version-bump --path
+```
+
+[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/0a014ac62cbf1622d979b67ed099751238afab30/plugin/skills/version-bump). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

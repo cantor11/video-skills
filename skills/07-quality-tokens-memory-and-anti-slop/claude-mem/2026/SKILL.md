@@ -12,4 +12,13 @@ Compón una tarjeta de totales, una gráfica mensual y un hito opcional aprobado
 
 Guarda la vista en una carpeta privada y prueba que funciona desconectada. El resumen enriquecido del complemento original requiere su instalación local. La publicación y la conexión a servicios externos quedan fuera del resumen.
 
-[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820/plugin/skills/2026)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill 2026 --install
+python scripts/setup.py originals --skill 2026 --path
+```
+
+[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/0a014ac62cbf1622d979b67ed099751238afab30/plugin/skills/2026). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

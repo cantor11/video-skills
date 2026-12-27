@@ -82,19 +82,19 @@ def documents(data, library, root, groups):
                 labels.append(label)
             source = ", ".join(labels) or "Estudio"
             if len(labels) > 4:
-                source = f"[{len(labels)} fuentes](manifest/skills-manifest.json)"
+                source = f"[{len(labels)} fuentes](../manifest/skills-manifest.json)"
             if "review" in e:
                 source += f" · `{e['review']}`"
-            lines.append(f"| [{e['name']}](skills/{target}) | `{e['capability_id']}` | "
+            lines.append(f"| [{e['name']}]({target}) | `{e['capability_id']}` | "
                          f"{len(guides)} | {e['distinct_role']} | {source} |")
             if len(guides) > 1:
-                links = [f"[{name}](skills/{path})" for name, path in guides]
+                links = [f"[{name}]({path})" for name, path in guides]
                 modules.append(f"- **{e['id']}**. " + " · ".join(links))
         if modules:
             lines += ["", "<details>", "<summary>Guías individuales de los paquetes</summary>", "",
                       *modules, "", "</details>"]
         lines.append("")
-    readme, router = root / "README.md", root / "skills.MD"
+    readme, router = root / "README.md", root / "skills/README.md"
     total = sum(e["skill_count"] for e in entries)
     intro, n = re.subn(r"\d+ paquetes y \d+ archivos", f"{len(entries)} paquetes y {total} archivos",
                        readme.read_text(encoding="utf-8"), count=1)
@@ -128,6 +128,8 @@ def check_tracking(root, library):
     tracked = set(raw.decode("utf-8").split("\x00")) - {""}
     public = {f.relative_to(root).as_posix() for folder in library.iterdir()
               if folder.name != ".local" for f in folder.rglob("*") if f.is_file()}
+    if (library / "README.md").is_file():
+        public.add("skills/README.md")
     errors = [f"Not in Git: {path}" for path in sorted(public - tracked)]
     errors += [f"Private or missing: {path}" for path in sorted(tracked - public)]
     errors += [f"Guide outside skills/: {path}" for path in outside]

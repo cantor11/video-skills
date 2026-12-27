@@ -12,4 +12,13 @@ Compara las reglas generales, del proyecto y del espacio. Para cada contradicci�
 
 Si se pidió actualizar la caché intermedia, prepara una versión aparte, comprueba los identificadores excluidos y sustituye únicamente esa caché bajo bloqueo. Repite la consulta para verificar que no se agregan duplicados. Conserva el diario original y evita programar tareas recurrentes.
 
-[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820/plugin/skills/ccs-align)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill ccs-align --install
+python scripts/setup.py originals --skill ccs-align --path
+```
+
+[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/0a014ac62cbf1622d979b67ed099751238afab30/plugin/skills/ccs-align). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

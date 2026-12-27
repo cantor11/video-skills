@@ -12,4 +12,13 @@ Consulta los [términos del proveedor](https://www.remotion.dev/license) y la li
 
 Entrega la ficha con cada condición pendiente y su responsable. Mantén fuera del repositorio cualquier contrato, factura o clave. Esta revisión no autoriza compras ni aceptación de términos.
 
-[Fuente y recursos de remotion-dev/skills](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-license)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill remotion-license --install
+python scripts/setup.py originals --skill remotion-license --path
+```
+
+[Fuente y recursos de remotion-dev/skills](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-license). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

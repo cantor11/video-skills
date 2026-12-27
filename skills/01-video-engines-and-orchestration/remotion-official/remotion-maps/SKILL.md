@@ -11,4 +11,13 @@ Calcula las longitudes acumuladas de la ruta en el espacio de la animación. Par
 
 Espera a que se carguen las teselas antes de capturar cada posición. Revisa salida, giro más cerrado y llegada. Conserva la atribución visible y evita incluir credenciales de mapas en el código o el render.
 
-[Fuente y recursos de remotion-dev/skills](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-maps)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill remotion-maps --install
+python scripts/setup.py originals --skill remotion-maps --path
+```
+
+[Fuente y recursos de remotion-dev/skills](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-maps). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

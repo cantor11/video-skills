@@ -12,4 +12,13 @@ Agrupa por resultado deseado y asigna un identificador estable. Registra fecha, 
 
 Entrega una matriz de objetivos, evidencias y dudas. Para cada objetivo cita referencias mínimas que el propietario pueda rastrear. Si se pidió guardar el resultado, usa una ubicación privada y comprueba que una segunda pasada actualiza los mismos identificadores.
 
-[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820/plugin/skills/owner-goals)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill owner-goals --install
+python scripts/setup.py originals --skill owner-goals --path
+```
+
+[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/0a014ac62cbf1622d979b67ed099751238afab30/plugin/skills/owner-goals). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

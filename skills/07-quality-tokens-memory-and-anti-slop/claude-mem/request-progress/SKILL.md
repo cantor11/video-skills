@@ -12,4 +12,13 @@ Por cada criterio registra la evidencia más reciente, como una prueba, una revi
 
 Presenta una fila por solicitud y agrupa por objetivo. Incluye siguiente acción y bloqueo. Repite la agrupación con el mismo intervalo y confirma que los totales no aumentan. Evita volcar el texto de las sesiones o modificar bases de datos.
 
-[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820/plugin/skills/request-progress)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill request-progress --install
+python scripts/setup.py originals --skill request-progress --path
+```
+
+[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/0a014ac62cbf1622d979b67ed099751238afab30/plugin/skills/request-progress). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

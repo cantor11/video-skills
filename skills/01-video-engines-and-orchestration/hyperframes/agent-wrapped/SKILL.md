@@ -12,4 +12,13 @@ En una composición de 1080 por 1920 a 30 fps monta una apertura de 60 cuadros, 
 
 Usa [HyperFrames](../hyperframes/SKILL.md) para exportar. Compara cada cifra con el resumen, revisa el texto en móvil y comprueba que los archivos de entrega solo contengan los recursos del vídeo. Esta versión prescinde del lector automático de historiales, la telemetría y los recursos alojados.
 
-[Fuente y recursos de heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/e632441f460f36461756c177456c9fe513f0783e/skills/community/agent-wrapped)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill agent-wrapped --install
+python scripts/setup.py originals --skill agent-wrapped --path
+```
+
+[Fuente y recursos de heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/b0fcf3c54573ed78b58d3e286a56da6b8136d701/skills/community/agent-wrapped). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

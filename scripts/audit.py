@@ -14,7 +14,7 @@ import catalog
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "skills"
 MANIFEST = ROOT / "manifest/skills-manifest.json"
-DOCS = ("README.md", "AGENTS.md", "engine.md", "skills.MD")
+DOCS = ("README.md", "AGENTS.md", "skills/README.md")
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
 BLOCKED = {".git", "node_modules", "fixtures", "tests", "test", ".env", ".venvs", ".cache"}
@@ -63,6 +63,8 @@ def check_tree(root, entries, strict=True):
     if strict:
         categories = {e["category"] for e in entries}
         for cat in root.iterdir():
+            if cat.name == "README.md" and cat.is_file() and not cat.is_symlink():
+                continue
             if cat.name == ".local" and cat.is_dir() and not cat.is_symlink():
                 continue
             if cat.name not in categories or not cat.is_dir() or cat.is_symlink():
@@ -128,22 +130,31 @@ def check_docs(data, root, manifest_only):
         content = path.read_text(encoding="utf-8")
         if EMOJI.search(content):
             errors.append(f"Emoji: {path}")
-        if path.name in DOCS:
+        if path.relative_to(ROOT).as_posix() in DOCS:
             for link in re.findall(r"\]\(([^)#]+)", content):
                 if "://" in link:
                     continue
-                if link.startswith("skills/") and manifest_only:
-                    continue
-                target = root / link[7:] if link.startswith("skills/") else ROOT / link
+                target = (path.parent / link).resolve()
+                if target.is_relative_to(LIBRARY):
+                    if manifest_only or target == LIBRARY / "README.md":
+                        continue
+                    target = root / target.relative_to(LIBRARY)
                 if not target.exists():
                     errors.append(f"Broken link in {path.name}: {link}")
-    router = (ROOT / "skills.MD").read_text(encoding="utf-8")
+    router = (ROOT / "skills/README.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    originals = {name for source in data["runtime"]["sources"].values() for name in source["modules"]}
+    rows = set(re.findall(r"^\| ([a-z0-9-]+) \|", router.partition("## Originales")[2].partition("## Comandos")[0], re.M))
+    for name in sorted(originals ^ rows):
+        errors.append(f"Original missing in manifest or documentation: {name}")
+    for script in (ROOT / "scripts").iterdir():
+        if script.is_file() and f"](../scripts/{script.name})" not in router:
+            errors.append(f"Undocumented script: {script.name}")
     total = sum(e["skill_count"] for e in data["entries"])
     if f"{len(data['entries'])} paquetes y {total} archivos" not in readme:
         errors.append("Stale README total")
     for e in data["entries"]:
-        prefix = f"(skills/{e['target']}/"
+        prefix = f"({e['target']}/"
         if not any(prefix in line and e["capability_id"] in line
                    and e["distinct_role"] in line and f" | {e['skill_count']} | " in line
                    for line in router.splitlines()):
@@ -171,6 +182,8 @@ def main():
     try:
         data = load_manifest()
         entries = data["entries"]
+        from adapted import load_spec
+        load_spec(data, None if args.manifest_only else args.skills_dir)
         errors = check_docs(data, args.skills_dir, args.manifest_only)
         count = "skipped"
         if not args.manifest_only:

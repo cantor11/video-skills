@@ -12,4 +12,13 @@ Revisa los instantes inmediatamente anteriores y posteriores al resultado. Dedup
 
 Devuelve la respuesta con hora y aplicación, sin exportar capturas. Si se pide conservar una nota en Claude-Mem, presenta el extracto mínimo, confirma el proyecto de destino y comprueba que esa nota no exista antes de guardarla.
 
-[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820/plugin/skills/screenpipe)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill screenpipe --install
+python scripts/setup.py originals --skill screenpipe --path
+```
+
+[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/0a014ac62cbf1622d979b67ed099751238afab30/plugin/skills/screenpipe). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

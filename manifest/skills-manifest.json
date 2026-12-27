@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "repository": "https://github.com/cantor11/video-skills",
   "description": "Catálogo de paquetes versionados en skills/. Cada capacidad tiene una ruta y una fuente identificables.",
   "categories": [
@@ -2139,5 +2139,315 @@
     "06-discovery-and-meta-skills": "Descubrimiento y seguridad",
     "07-quality-tokens-memory-and-anti-slop": "Calidad, continuidad y contexto",
     "08-scriptwriting-hooks-and-storytelling": "Guion y dirección"
+  },
+  "runtime": {
+    "sources": {
+      "hyperframes": {
+        "revision": "b0fcf3c54573ed78b58d3e286a56da6b8136d701",
+        "base": "skills/community",
+        "modules": {
+          "agent-wrapped": {
+            "files": 44,
+            "sha256": "a7a9e3cdfb517cb29809e4aa56bfb0fd348783d803eb6dab833ab394c27f2874",
+            "tools": "hyperframes"
+          }
+        },
+        "support": {
+          "skills/hyperframes/scripts/plugin-cli.mjs": "66bb9a63f4d3e613db278a61e8b5410ed4654f692e16fc7fa13635786dc26919",
+          "skills/hyperframes/scripts/lib/main-module.mjs": "61811e09110856e1439c29875e4a4ad7701ae45d4045f9d1dcb6a7929698e4c0",
+          "skills/hyperframes/references/plugin-installation.md": "09700a124449e000b8699648f033d15c6793c828dea352f86c4e1096724aeb2a",
+          "LICENSE": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        }
+      },
+      "remotion-official": {
+        "revision": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+        "base": "skills",
+        "modules": {
+          "remotion-best-practices": {
+            "files": 129,
+            "sha256": "0fcc2125ff486093f80a5de42896348d88fa69b177b8082ca306b100910dc96c",
+            "tools": "remotion"
+          },
+          "remotion-captions": {
+            "files": 6,
+            "sha256": "3c9aa34df266572c73d53e79016e405899bf1958831903a678bd0c571abc9f2f",
+            "tools": "remotion"
+          },
+          "remotion-create": {
+            "files": 5,
+            "sha256": "065bddcbaeecbe38022945c18d78c67dccca34aeb642e5fb9dd20a92a2467d11",
+            "tools": "remotion"
+          },
+          "remotion-docs": {
+            "files": 3,
+            "sha256": "4dba17e97bdd7bcdedfc0c5fa49ac59b808084714c1ae1cd46f191bfe6d1bde9",
+            "tools": "remotion"
+          },
+          "remotion-elements": {
+            "files": 3,
+            "sha256": "e3dd8697b106e837749f0e3af598cea8a41b15ff2f28e5da066971e72d0f0d67",
+            "tools": "remotion"
+          },
+          "remotion-interactivity": {
+            "files": 5,
+            "sha256": "1c97ce1999533edad23a012161a030950cb5d4f53050c678bb476ce6da24be81",
+            "tools": "remotion"
+          },
+          "remotion-license": {
+            "files": 3,
+            "sha256": "2f616e05ae4bf85fdf08d9cf28fcc386bbc2e0d3b00f1b9253e295a99acc693d",
+            "tools": "remotion"
+          },
+          "remotion-maps": {
+            "files": 21,
+            "sha256": "fda1231701348dbf6345b44c707d5d5e839c4faa8f5b9fabe48859a6205d23d1",
+            "tools": "remotion"
+          },
+          "remotion-markup": {
+            "files": 57,
+            "sha256": "6cfb06191a5ad0bdcc19ee937a3a835770a2afe1d808dc316e078641bab8da6b",
+            "tools": "remotion"
+          },
+          "remotion-multimedia": {
+            "files": 6,
+            "sha256": "e3df499ae7ec7c6ee97ce9988a39fbaef9bcf206edbb5cd3a175188bf6d1ea56",
+            "tools": "remotion"
+          },
+          "remotion-render": {
+            "files": 5,
+            "sha256": "eacdf141ac04c89743b1ec80a4b66b83e3568da1c580d140df8f38945044e599",
+            "tools": "remotion"
+          },
+          "remotion-saas": {
+            "files": 6,
+            "sha256": "815d8ada7d4892103796ffb24a0de6dc657943819cfd160dea033fe4fcda5f40",
+            "tools": "remotion"
+          },
+          "remotion-studio": {
+            "files": 3,
+            "sha256": "b7b7f8f1fcf5a415415ffcf8f0e215e6354d17ea1546e732433266a716715f96",
+            "tools": "remotion"
+          },
+          "remotion-upgrade": {
+            "files": 3,
+            "sha256": "293f64366df6cec8c13494080f9417f2a0adee25b55df6aad11a43591cfe2601",
+            "tools": "remotion"
+          }
+        },
+        "support": {}
+      },
+      "real-sfx": {
+        "revision": "edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e",
+        "base": "skills",
+        "modules": {
+          "hyperframes-to-after-effects": {
+            "files": 14,
+            "sha256": "da69de0a288a1003972cb400d448890357cc0c3c6e9bf741c704b6fa8e2a7513",
+            "tools": "hyperframes"
+          }
+        },
+        "support": {}
+      },
+      "superpowers": {
+        "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "base": "skills",
+        "modules": {
+          "using-superpowers": {
+            "files": 8,
+            "sha256": "0ac288b613c104e1b99a7ad5ea7a8b05e7ed8907b3f28b2e4956a06b0524add2",
+            "tools": null
+          }
+        },
+        "support": {
+          "LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+        }
+      },
+      "caveman": {
+        "revision": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+        "base": "skills",
+        "modules": {
+          "caveman-compress": {
+            "files": 10,
+            "sha256": "fe740ec55ec3b774080529013dc170f30c7114c96037f0cd96165636e438caa5",
+            "tools": null
+          },
+          "caveman-setup": {
+            "files": 1,
+            "sha256": "cf326d002988decf8295e40a0e7d3e9e3c4400212ec77ec000f20866185574a9",
+            "tools": null
+          }
+        },
+        "support": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "NOTICE": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129",
+          "LICENSE-MIT": "5eb826cd03151bcc7cce3f80d40e87733237fedfc6c36d6908aca5fd650a0bdb"
+        }
+      },
+      "claude-mem": {
+        "revision": "0a014ac62cbf1622d979b67ed099751238afab30",
+        "base": "plugin/skills",
+        "modules": {
+          "2026": {
+            "files": 20,
+            "sha256": "1aba80c7a483d12fe41ef29a1843481997bc9735194d9e0eb7717260468f48dd",
+            "tools": "memory"
+          },
+          "agent-cost-report": {
+            "files": 28,
+            "sha256": "37c6567e6bbfc2f01a4fdef1f06d38b389eae19a178c85980c1a2f1d47c6e8b8",
+            "tools": "memory"
+          },
+          "ccs-align": {
+            "files": 1,
+            "sha256": "cbd288de778959ea213b3c7db3518b2994a66710b3c64759f3cb9fe0e3e4e011",
+            "tools": "memory"
+          },
+          "learn-codebase": {
+            "files": 1,
+            "sha256": "51ae94889ff25a961f8855b6c3b6ab5db8f8a003a7dd77c43942491caf932a21",
+            "tools": null
+          },
+          "mode-creator": {
+            "files": 6,
+            "sha256": "887743048ed7c420996ef9bfff511cc0121d310be000f97009727fe1deac7ccb",
+            "tools": "memory"
+          },
+          "owner-goals": {
+            "files": 3,
+            "sha256": "8c744163825518c7868ea908832b2526c4b906faa689d602e52a3db1a06b3e89",
+            "tools": "memory"
+          },
+          "request-progress": {
+            "files": 3,
+            "sha256": "ab28f87ca46d96af6f3d78fef70f01737c5124482b2cd8e922de521b05a7a397",
+            "tools": "memory"
+          },
+          "screenpipe": {
+            "files": 2,
+            "sha256": "b3afd44b678105613a703dd8647aa88ef9ea58cfc4a2292b47e36915bc2e4dc3",
+            "tools": "memory"
+          },
+          "version-bump": {
+            "files": 2,
+            "sha256": "63d953a90ccc392507c48a40767cf0796afe6217910ddec7161ffed14719f572",
+            "tools": "memory"
+          },
+          "wowerpoint": {
+            "files": 1,
+            "sha256": "d3f923f9c3b21d228bcb642b04795769a19e04b384696900febca9b880c3b8ef",
+            "tools": "notebook"
+          }
+        },
+        "support": {
+          "plugin/modes/code--ar.json": "dde0793021ed991314195782ecc63742a2bc4213492e8fa42e942e93a9ef61ee",
+          "plugin/modes/code--bn.json": "732244ff81ce7eb90ae2d47bc5b5b76bdc0ea4dde62ebc1ed09de91cb6c2c022",
+          "plugin/modes/code--chill.json": "69fb26c9b028c136fd62756b91248f64d9e2a1041d45fdd816ed21b3bf63e8ea",
+          "plugin/modes/code--cs.json": "b7cfbf80f4add5e7d1f7451ddc4a49723ac7a308bd87f3ab61a7bafa385cc03e",
+          "plugin/modes/code--da.json": "170f91da76a14e30ea837364c87c06c3fa379534b29f56990be75e59eab6de10",
+          "plugin/modes/code--de.json": "e35434db6ce1e90223881a491c82aa42cf4cdaba4a04dd98246f8e1aa8f94b4f",
+          "plugin/modes/code--el.json": "b86091126098fe2a8bf5408c6259ba85244f9b9030f0214917693eb0883ab3a3",
+          "plugin/modes/code--es.json": "c8311976f01752ae43b69fa529a7984618ef6045fb73498998a03043a44d6628",
+          "plugin/modes/code--fi.json": "4721b1063232f56a44b9000d9df6ee05ea76ed0e9a7782b69f399821c64da1d7",
+          "plugin/modes/code--fr.json": "2d0f9524ec32598c169b554757e1cd1c7c2316d184a24d62efc5ac69d4f2ad7c",
+          "plugin/modes/code--gstack.json": "42dd2cee1a2f0a4cc89cb31e87cb75e720a5818fe7ae1552e5d650a8f22c1aa2",
+          "plugin/modes/code--he.json": "15b7d0d13de123c0ec9e177817fb8a8eefb6008bc9baa2c3ec67150086996efd",
+          "plugin/modes/code--hi.json": "38e8858e05a529fae19c69decd7372c15b614c8ae33820370d4c25233a8047f7",
+          "plugin/modes/code--hu.json": "a03f747f37655e2d511cb439654511e08b89f581c74ed17dde230147cbc0a341",
+          "plugin/modes/code--id.json": "f7500dd926f7ff8d22a4eab632c5941e0ade44a1b30f4ef513c168422c46753a",
+          "plugin/modes/code--it.json": "188e6357eedf438922e9c1ac2c180edc3bcf34647ecdb0f5eacb23b8a0f93acb",
+          "plugin/modes/code--ja.json": "26c9dea6f6f1272189306150699ba27f8342b7072fba1433c7ce7e51e13eceb1",
+          "plugin/modes/code--ko.json": "c68150b52c0df5f85cb9ba103ddc57b4371a1a6df0b440321ba022297ae8029a",
+          "plugin/modes/code--nl.json": "ed39358450858386540d9a081e8db2ac6f650eb4dcab9deddf95f6d6062b1cbd",
+          "plugin/modes/code--no.json": "f18db097237ce2046e32c3c135adac33703d1bca8d1df08d856fa13965552fc8",
+          "plugin/modes/code--pl.json": "a75a719840be2374b34433958c0d508cdb362f99f87a7e7834d21fe52aa077e8",
+          "plugin/modes/code--pt-br.json": "d14b719771180a9dda0921bdb1ac60bd76bc2ed319e4778434f20e4b4834cee3",
+          "plugin/modes/code--ro.json": "79b6d93e8a64ef1c40c53860363a446b1e73e0f6b9cbc747081b044e848389d5",
+          "plugin/modes/code--ru.json": "1949f89d17ec0a086e7e6430763c8fb7d72001b64f5106e2a41dda95479573a7",
+          "plugin/modes/code--sv.json": "ddf0e19fbe7b742775dd954337c01e6e7985a8d59d4006ce763df66bfc241ac7",
+          "plugin/modes/code--th.json": "63e1b8958eebf99645422a56a609e9b146f09e36a6a45ba7fbea2e40b575d0ac",
+          "plugin/modes/code--tr.json": "60d7517d7b00e49cfc9760e7208fe3f699314bd39d6dd86f2406e908fbd8142f",
+          "plugin/modes/code--uk.json": "b88ff5982ed1fd1f8dab1e6f40db99c78a1cc862d25a0bf5c838b70110d3973d",
+          "plugin/modes/code--ur.json": "efa926889a9f7fe6b949f429371b82104be88e447f83ee41b4909e3f9dd3e6e9",
+          "plugin/modes/code--vi.json": "32d5eaae98bfa298133e7ec2b9572f4e529f1a530a27a518e13743171d6180c7",
+          "plugin/modes/code--zh.json": "df14a69f1e6264a2faba038e76eb2f9b0cdf39df655dc1dcee2537cdc10f3b01",
+          "plugin/modes/code.json": "684980d57047bcce2c2726215661d4c6da512efc665e0439cee2e074ca0d2fcf",
+          "plugin/modes/email-investigation.json": "d2bafa82a51a3ba72110805b689f57e84f35472c2cc4b06ba4b11db130d68047",
+          "plugin/modes/gbrain.json": "fb74c44b6bd8be8b260f5935043f0846bd19bbe59c1138ad8ad76f1c65c39187",
+          "plugin/modes/group-chat.json": "d0a6dd30736f411c91bbe69c03e916f2ba16b9715f0adcbb2454b6c6d5ddd555",
+          "plugin/modes/gstack--chill.json": "4950f8fd50c80f5f2de213ab4a544873b9a4b9e3599c05f63cb4e3a71922aa0e",
+          "plugin/modes/gstack.json": "c8f9aac1276b04bbb5439473b937d1edc693f5fa3d8e1006c9af6321b000049b",
+          "plugin/modes/law-study--chill.json": "7a7baeef2effd38dd95d894ebe13897fd2ff774aca03e01b5ab718ad71e9491a",
+          "plugin/modes/law-study-CLAUDE.md": "b01c0aa4a1da1f64f40b2051abb21f158cdcf269c5b0e680134b7c6627ee974f",
+          "plugin/modes/law-study.json": "7fbd2b93cf27758b576620ec52059e3ebe766cc1c9e667d4c1cbdfdfcf0dc7b4",
+          "plugin/modes/meme-tokens.json": "a913b97230ef6ca9f993c2e48551c6f4a09b594fbf5a3996d0cfa73d63d217bf",
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "NOTICE": "35003c303ee484c77872fd45eb5d590ce679d1ae7ac5bb672d33069cca66685b"
+        }
+      }
+    },
+    "profiles": {
+      "remotion": {
+        "npm": {
+          "remotion": "4.0.550",
+          "@remotion/cli": "4.0.550",
+          "@remotion/studio": "4.0.550",
+          "@remotion/captions": "4.0.550",
+          "@remotion/media": "4.0.550",
+          "@remotion/media-utils": "4.0.550",
+          "@remotion/player": "4.0.550",
+          "@remotion/renderer": "4.0.550",
+          "@remotion/bundler": "4.0.550",
+          "@remotion/paths": "4.0.550",
+          "@remotion/fonts": "4.0.550",
+          "@remotion/google-fonts": "4.0.550",
+          "@remotion/gif": "4.0.550",
+          "@remotion/layout-utils": "4.0.550",
+          "@remotion/lottie": "4.0.550",
+          "@remotion/motion-blur": "4.0.550",
+          "@remotion/transitions": "4.0.550",
+          "@remotion/effects": "4.0.550",
+          "@remotion/zod-types": "4.0.550",
+          "@remotion/three": "4.0.550",
+          "@remotion/rough-notation": "4.0.550",
+          "@remotion/whisper-webgpu": "4.0.550",
+          "react": "19.3.1",
+          "react-dom": "19.3.1",
+          "mediabunny": "1.66.0",
+          "@mediabunny/server": "1.66.0",
+          "zod": "4.6.7",
+          "three": "0.188.0",
+          "@react-three/fiber": "9.8.2",
+          "@turf/turf": "7.5.1",
+          "mapbox-gl": "3.37.1",
+          "maplibre-gl": "6.23.1",
+          "cesium": "1.148.1"
+        }
+      },
+      "hyperframes": {
+        "npm": {
+          "hyperframes": "0.10.75",
+          "sharp": "0.35.5"
+        },
+        "pip": {
+          "tzdata": "2026.6",
+          "ffmpeg-binaries": "1.1.0"
+        }
+      },
+      "memory": {
+        "npm": {
+          "@oven/bun-{os}-{cpu}": "1.5.0",
+          "claude-mem": "17.11.0"
+        },
+        "pip": {
+          "tzdata": "2026.6"
+        }
+      },
+      "notebook": {
+        "pip": {
+          "notebooklm-py": "0.8.7",
+          "playwright": "1.66.1"
+        }
+      }
+    }
   }
 }

@@ -12,4 +12,13 @@ Sigue una petición real desde la interfaz hasta el resultado y recorre las prue
 
 Devuelve un mapa del recorrido con una tabla de cobertura. Separa el comportamiento observado de las inferencias y deja constancia de los módulos pendientes.
 
-[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/2e51b0982c1a35dd88d893613eb753c6bd0b9820/plugin/skills/learn-codebase)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill learn-codebase --install
+python scripts/setup.py originals --skill learn-codebase --path
+```
+
+[Fuente y recursos de thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/tree/0a014ac62cbf1622d979b67ed099751238afab30/plugin/skills/learn-codebase). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.

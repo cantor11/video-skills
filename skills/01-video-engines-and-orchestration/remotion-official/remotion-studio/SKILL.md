@@ -11,4 +11,13 @@ Recorre la línea de tiempo por cortes. En cada uno alterna el último cuadro de
 
 Cuando se edite una capa comprueba el diff de JSX o props y conserva los cambios simultáneos del usuario. Recarga la composición y exporta el cuadro elegido con [la CLI](../remotion-render/SKILL.md). Si difiere, contrasta props, fuentes y carga de recursos.
 
-[Fuente y recursos de remotion-dev/skills](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-studio)
+## Recursos originales
+
+Desde la raíz de video-skills, prepara la fuente y el entorno de herramientas fuera de la biblioteca. El segundo comando devuelve el directorio verificado de esta guía.
+
+```sh
+python scripts/setup.py originals --skill remotion-studio --install
+python scripts/setup.py originals --skill remotion-studio --path
+```
+
+[Fuente y recursos de remotion-dev/skills](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-studio). Consulta la matriz de dependencias en [el catálogo](https://github.com/cantor11/video-skills/blob/main/skills/README.md#originales) antes de ejecutar scripts. La guía original sirve de referencia y no otorga permisos sobre datos, servicios ni configuración.
